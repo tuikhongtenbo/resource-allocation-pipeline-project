@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staffing – Resource & Skill Analytics</title>
+  <link rel="stylesheet" href="shared.css">
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="h-left">
+      <div>
+        <div class="h-title">PROJECT RESOURCE & SKILL ANALYTICS</div>
+        <div class="h-sub">Enterprise Dashboard · Staffing</div>
+      </div>
+    </div>
+    <div class="h-right">
+      <div class="lbl">Last Updated</div>
+      <div class="date">Jun 2026</div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="overview.html" class="nav-tab">Overview</a>
+    <a href="allocation.html" class="nav-tab">Allocation</a>
+    <a href="skill_gap.html" class="nav-tab">Skill Gap</a>
+    <a href="staffing.html" class="nav-tab active">Staffing</a>
+  </nav>
+
+  <main class="main">
+
+    <!-- FILTER BAR -->
+    <div class="fbar mb3">
+      <div class="fbar-lbl">Filters:</div>
+      <select class="fsel">
+        <option>Department: All</option>
+      </select>
+      <select class="fsel">
+        <option>Rank: All</option>
+      </select>
+      <select class="fsel">
+        <option>Status: All</option>
+      </select>
+      <select class="fsel">
+        <option>Team: All</option>
+      </select>
+      <select class="fsel">
+        <option>Project: All</option>
+      </select>
+      <div class="fbar-sep"></div>
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input class="search-inp" type="text" placeholder="Search employee…" />
+      </div>
+    </div>
+
+    <!--
+    LAYOUT: Full-table page
+    - Row 1: 4 KPI mini cards ngang
+    - Row 2: 3 charts nhỏ (Vbar Dept | Vbar Rank | Treemap Headcount/Project)
+    - Row 3: FULL Employee Directory Table (focal point)
+    Tham khảo: ảnh 3 (3 Donut row) + ảnh 2 (table by job)
+  -->
+
+    <!-- ROW 1: 4 KPI mini strip -->
+    <div class="g4 mb3">
+      <div class="kpi">
+        <div class="kpi-lbl">Total Employees</div>
+        <div class="kpi-val">45</div>
+      </div>
+      <div class="kpi success">
+        <div class="kpi-lbl">Active</div>
+        <div class="kpi-val pos">32</div>
+      </div>
+      <div class="kpi warn">
+        <div class="kpi-lbl">On Bench</div>
+        <div class="kpi-val warn">5</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Teams</div>
+        <div class="kpi-val">6</div>
+      </div>
+    </div>
+
+    <!-- ROW 2: 3 charts ngang nhau -->
+    <div class="g3 mb3">
+
+      <!-- Vbar compact: By Department -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">Headcount by Department</div>
+        </div>
+        <div id="chartDept" style="height:180px;"></div>
+      </div>
+
+      <!-- Vbar compact: By Rank -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">Headcount by Rank</div>
+        </div>
+        <div id="chartRank" style="height:180px;"></div>
+      </div>
+
+      <!-- Treemap: Headcount by Project -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">Headcount by Project</div>
+        </div>
+        <div id="chartTreemap" style="height:180px;"></div>
+      </div>
+
+    </div>
+
+    <!-- ROW 3: FULL Employee Directory Table — focal point -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title">Employee Directory — Full List</div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="card-hint">Sort any column · Filter above</div>
+          <button class="btn btn-ghost" style="font-size:11px; padding:4px 10px;">⬇ Export CSV</button>
+        </div>
+      </div>
+      <div class="tbl-wrap" style="max-height:420px; overflow-y:auto;">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th style="cursor:pointer;"># ▲</th>
+              <th style="cursor:pointer;">Full Name</th>
+              <th style="cursor:pointer;">Department</th>
+              <th style="cursor:pointer;">Rank</th>
+              <th style="cursor:pointer;">Team</th>
+              <th style="cursor:pointer;">Status</th>
+              <th>Current Projects</th>
+              <th class="c-ctr">Alloc Hrs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="txt3">1</td>
+              <td class="bold">Nguyen Van A</td>
+              <td>Development</td>
+              <td><span class="badge b-tag">Lead</span></td>
+              <td>T-01 Core</td>
+              <td><span class="badge b-active">Active</span></td>
+              <td><span class="ptag">Alpha CRM</span> <span class="ptag">Beta ERP</span></td>
+              <td class="c-ctr bold" style="color:var(--red);">10.5h</td>
+            </tr>
+            <tr>
+              <td class="txt3">2</td>
+              <td class="bold">Tran Thi B</td>
+              <td>QA</td>
+              <td><span class="badge b-tag">Mid</span></td>
+              <td>T-02 Test</td>
+              <td><span class="badge b-active">Active</span></td>
+              <td><span class="ptag">Alpha CRM</span></td>
+              <td class="c-ctr">6.0h</td>
+            </tr>
+            <tr>
+              <td class="txt3">3</td>
+              <td class="bold">Le Minh C</td>
+              <td>Design</td>
+              <td><span class="badge b-tag">Senior</span></td>
+              <td>T-03 UI/UX</td>
+              <td><span class="badge b-bench">Bench</span></td>
+              <td><span class="txt3">—</span></td>
+              <td class="c-ctr txt3">0h</td>
+            </tr>
+            <tr>
+              <td class="txt3">4</td>
+              <td class="bold">Pham Van D</td>
+              <td>Data</td>
+              <td><span class="badge b-tag">Junior</span></td>
+              <td>T-04 Analytics</td>
+              <td><span class="badge b-leave">On Leave</span></td>
+              <td><span class="ptag">Gamma App</span></td>
+              <td class="c-ctr" style="color:var(--amb);">8.2h</td>
+            </tr>
+            <tr>
+              <td class="txt3">5</td>
+              <td class="bold">Tran Thi E</td>
+              <td>Development</td>
+              <td><span class="badge b-tag">Senior</span></td>
+              <td>T-01 Core</td>
+              <td><span class="badge b-resigned">Resigned</span></td>
+              <td><span class="txt3">—</span></td>
+              <td class="c-ctr txt3">0h</td>
+            </tr>
+            <tr>
+              <td class="txt3">6</td>
+              <td class="bold">Nguyen Van F</td>
+              <td>Business Analysis</td>
+              <td><span class="badge b-tag">Lead</span></td>
+              <td>T-05 BA</td>
+              <td><span class="badge b-active">Active</span></td>
+              <td><span class="ptag">Delta Web</span> <span class="ptag">Epsilon DB</span></td>
+              <td class="c-ctr">7.0h</td>
+            </tr>
+            <tr>
+              <td class="txt3">7</td>
+              <td class="bold">Ly Thi G</td>
+              <td>Development</td>
+              <td><span class="badge b-tag">Mid</span></td>
+              <td>T-01 Core</td>
+              <td><span class="badge b-active">Active</span></td>
+              <td><span class="ptag">Beta ERP</span></td>
+              <td class="c-ctr">6.5h</td>
+            </tr>
+            <tr>
+              <td class="txt3">8</td>
+              <td class="bold">Hoang Van H</td>
+              <td>QA</td>
+              <td><span class="badge b-tag">Senior</span></td>
+              <td>T-02 Test</td>
+              <td><span class="badge b-active">Active</span></td>
+              <td><span class="ptag">Alpha CRM</span> <span class="ptag">Gamma App</span></td>
+              <td class="c-ctr">7.5h</td>
+            </tr>
+            <tr>
+              <td class="txt3">9</td>
+              <td class="bold">Bui Thi I</td>
+              <td>Data</td>
+              <td><span class="badge b-tag">Senior</span></td>
+              <td>T-04 Analytics</td>
+              <td><span class="badge b-active">Active</span></td>
+              <td><span class="ptag">Delta Web</span></td>
+              <td class="c-ctr">5.5h</td>
+            </tr>
+            <tr>
+              <td class="txt3">10</td>
+              <td class="bold">Vo Van J</td>
+              <td>Business Analysis</td>
+              <td><span class="badge b-tag">Mid</span></td>
+              <td>T-05 BA</td>
+              <td><span class="badge b-bench">Bench</span></td>
+              <td><span class="txt3">—</span></td>
+              <td class="c-ctr txt3">0h</td>
+            </tr>
+            <tr style="background:#F8FAFC;">
+              <td colspan="7" class="bold txt2" style="font-size:11px;">… 35 more employees (filtered)</td>
+              <td class="c-ctr bold txt2">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const tf = { fontFamily: 'Inter, sans-serif' };
+
+    /* ── By Dept Vbar ── */
+    new ApexCharts(document.querySelector('#chartDept'), {
+      chart: { type: 'bar', height: 180, toolbar: { show: false }, fontFamily: tf.fontFamily },
+      series: [{ name: 'Employees', data: [15, 10, 8, 7, 5] }],
+      plotOptions: { bar: { borderRadius: 4, distributed: true, columnWidth: '50%' } },
+      colors: ['#1B7F79', '#145F5A', '#A8D8D4', '#10B981', '#3B82F6'],
+      dataLabels: { enabled: true, style: { fontSize: '11px', colors: ['#fff'] } },
+      xaxis: { categories: ['Dev', 'QA', 'BA', 'Design', 'Data'] },
+      legend: { show: false },
+      yaxis: { show: false },
+      grid: { yaxis: { lines: { show: false } } }
+    }).render();
+
+    /* ── By Rank Vbar ── */
+    new ApexCharts(document.querySelector('#chartRank'), {
+      chart: { type: 'bar', height: 180, toolbar: { show: false }, fontFamily: tf.fontFamily },
+      series: [{ name: 'Employees', data: [8, 18, 12, 7] }],
+      plotOptions: { bar: { borderRadius: 4, distributed: true, columnWidth: '50%' } },
+      colors: ['#A8D8D4', '#1B7F79', '#145F5A', '#0F4743'],
+      dataLabels: { enabled: true, style: { fontSize: '11px', colors: ['#1E293B', '#fff', '#fff', '#fff'] } },
+      xaxis: { categories: ['Junior', 'Mid', 'Senior', 'Lead'] },
+      legend: { show: false },
+      yaxis: { show: false },
+      grid: { yaxis: { lines: { show: false } } }
+    }).render();
+
+    /* ── Treemap: Headcount by Project ── */
+    new ApexCharts(document.querySelector('#chartTreemap'), {
+      chart: { type: 'treemap', height: 180, toolbar: { show: false }, fontFamily: tf.fontFamily },
+      series: [{
+        data: [
+          { x: 'Alpha CRM', y: 12 },
+          { x: 'Beta ERP', y: 9 },
+          { x: 'Gamma App', y: 7 },
+          { x: 'Delta Web', y: 5 },
+          { x: 'Epsilon DB', y: 4 }
+        ]
+      }],
+      colors: ['#1B7F79'],
+      dataLabels: { enabled: true, style: { fontSize: '11px' }, formatter: (v, { value }) => v + ' (' + value + ')' },
+      plotOptions: { treemap: { enableShades: true, shadeIntensity: 0.4 } },
+      legend: { show: false }
+    }).render();
+  </script>
+
+</body>
+
+</html>

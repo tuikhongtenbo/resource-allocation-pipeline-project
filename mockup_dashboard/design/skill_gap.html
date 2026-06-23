@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Gap – Resource & Skill Analytics</title>
+  <link rel="stylesheet" href="shared.css">
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="h-left">
+      <div>
+        <div class="h-title">PROJECT RESOURCE & SKILL ANALYTICS</div>
+        <div class="h-sub">Enterprise Dashboard · Skill Gap</div>
+      </div>
+    </div>
+    <div class="h-right">
+      <div class="lbl">Last Updated</div>
+      <div class="date">Jun 2026</div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="overview.html" class="nav-tab">Overview</a>
+    <a href="allocation.html" class="nav-tab">Allocation</a>
+    <a href="skill_gap.html" class="nav-tab active">Skill Gap</a>
+    <a href="staffing.html" class="nav-tab">Staffing</a>
+  </nav>
+
+  <main class="main">
+
+    <!-- DUAL SLICER NOTE -->
+    <div class="notebar mb3">
+      ⚠️ <strong>Dual Slicer:</strong> Skill data is a snapshot as-of
+      <select class="fsel" style="display:inline-block; margin:0 6px; padding:2px 8px; font-size:11px;">
+        <option>Jun 2026</option>
+        <option>Mar 2026</option>
+      </select>
+      — independent from Allocation Period.
+      &nbsp;<span class="txt3">Allocation Period →</span>
+      <select class="fsel" style="display:inline-block; margin:0 6px; padding:2px 8px; font-size:11px;">
+        <option>Jan – Jun 2026</option>
+      </select>
+    </div>
+
+    <!--
+    LAYOUT: Left Filter Panel | Right main 3-section
+    - Top: 3 KPI cards
+    - Mid: Stacked 100% Bar (Readiness) full-width
+    - Bot: HBar top-gap (35%) + Matrix Table (65%)
+    Tham khảo: Clients Details (ảnh 2) — combo bar+line + table bên phải
+  -->
+    <div style="display:grid; grid-template-columns:165px 1fr; gap:14px; align-items:start;">
+
+      <!-- LEFT FILTER PANEL -->
+      <div class="stack">
+        <div class="panel">
+          <div class="panel-title">Filters</div>
+          <div class="panel-item">
+            <label>Project</label>
+            <select class="fsel fw">
+              <option>All Projects</option>
+            </select>
+          </div>
+          <div class="panel-item">
+            <label>Skill Category</label>
+            <select class="fsel fw">
+              <option>All Categories</option>
+            </select>
+          </div>
+          <div class="panel-item">
+            <label>Role</label>
+            <select class="fsel fw">
+              <option>All Roles</option>
+            </select>
+          </div>
+          <div class="panel-item">
+            <label>Department</label>
+            <select class="fsel fw">
+              <option>All Depts</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Gap Legend</div>
+          <div class="legend">
+            <div class="leg-row">
+              <div class="leg-sq" style="background:var(--grn);"></div>Met (gap = 0)
+            </div>
+            <div class="leg-row">
+              <div class="leg-sq" style="background:var(--amb);"></div>Partial (−1)
+            </div>
+            <div class="leg-row">
+              <div class="leg-sq" style="background:#FED7AA;"></div>At-risk (−1.5)
+            </div>
+            <div class="leg-row">
+              <div class="leg-sq" style="background:var(--red);"></div>Critical (≤ −2)
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill Category Donut (nhỏ) -->
+        <div class="card" style="padding:10px 8px;">
+          <div class="card-title" style="font-size:10px; margin-bottom:6px; justify-content:center;">Skill Distribution
+          </div>
+          <div id="chartSkillCat" style="height:140px;"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT MAIN -->
+      <div class="stack">
+
+        <!-- Row 1: 3 KPIs ngang -->
+        <div class="g3">
+          <div class="kpi danger">
+            <div class="kpi-lbl">Avg Skill Gap</div>
+            <div class="kpi-val neg">−0.6</div>
+            <div class="kpi-sub">Required 3.8 vs Actual 3.2</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Project Readiness</div>
+            <div class="kpi-val teal">72<span class="kpi-unit">%</span></div>
+            <div class="kpi-sub">Skills met / Total req.</div>
+          </div>
+          <div class="kpi warn">
+            <div class="kpi-lbl">Total Gap Count</div>
+            <div class="kpi-val warn">28</div>
+            <div class="kpi-sub dn">↑ 4 vs last snapshot</div>
+          </div>
+        </div>
+
+        <!-- Row 2: Combo Chart — Proficiency (Bar) vs Required (Line) by Project -->
+        <!-- Tham khảo ảnh 2: Total Clients (bar) + Conversion Rate (line) by Age Group -->
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title">
+              Proficiency (Bar) vs Required Level (Line) — by Project
+            </div>
+            <div class="card-hint">Bar = Avg Proficiency · Line = Avg Required</div>
+          </div>
+          <div id="chartProjCombo" style="height:170px;"></div>
+        </div>
+
+
+
+        <!-- Row 4: HBar top-gap + Matrix Table -->
+        <div style="display:grid; grid-template-columns:33% 67%; gap:14px;">
+
+          <!-- Left: Top Skills with Gap (red gradient HBar) -->
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">Top Skills with Gap</div>
+            </div>
+            <div id="chartTopGap" style="height:190px;"></div>
+          </div>
+
+          <!-- Right: Skill-Employee Matrix Table (heatmap cells) -->
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">Skill–Employee Gap Matrix</div>
+              <div class="card-hint">Cell = Proficiency | Required | Gap</div>
+            </div>
+            <div class="tbl-wrap" style="max-height:190px; overflow-y:auto;">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Skill</th>
+                    <th class="c-ctr">Prof.</th>
+                    <th class="c-ctr">Req.</th>
+                    <th class="c-ctr">Gap</th>
+                    <th class="c-ctr">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Tran Thi B</td>
+                    <td class="bold">AWS Cloud</td>
+                    <td class="c-ctr">2</td>
+                    <td class="c-ctr">4</td>
+                    <td class="c-ctr">
+                      <div class="mx mx-crit">−2</div>
+                    </td>
+                    <td class="c-ctr"><span class="badge b-resigned" style="font-size:9px;">Critical</span></td>
+                  </tr>
+                  <tr>
+                    <td>Nguyen Van A</td>
+                    <td class="bold">React</td>
+                    <td class="c-ctr">3</td>
+                    <td class="c-ctr">4</td>
+                    <td class="c-ctr">
+                      <div class="mx mx-mid">−1</div>
+                    </td>
+                    <td class="c-ctr"><span class="badge b-onhold" style="font-size:9px;">Partial</span></td>
+                  </tr>
+                  <tr>
+                    <td>Le Minh C</td>
+                    <td class="bold">Python</td>
+                    <td class="c-ctr">4</td>
+                    <td class="c-ctr">4</td>
+                    <td class="c-ctr">
+                      <div class="mx mx-ok">0</div>
+                    </td>
+                    <td class="c-ctr"><span class="badge b-active" style="font-size:9px;">Met</span></td>
+                  </tr>
+                  <tr>
+                    <td>Pham Van D</td>
+                    <td class="bold">SQL</td>
+                    <td class="c-ctr">2</td>
+                    <td class="c-ctr">4</td>
+                    <td class="c-ctr">
+                      <div class="mx mx-crit">−2</div>
+                    </td>
+                    <td class="c-ctr"><span class="badge b-resigned" style="font-size:9px;">Critical</span></td>
+                  </tr>
+                  <tr>
+                    <td>Nguyen F</td>
+                    <td class="bold">Docker</td>
+                    <td class="c-ctr">1</td>
+                    <td class="c-ctr">3</td>
+                    <td class="c-ctr">
+                      <div class="mx mx-crit">−2</div>
+                    </td>
+                    <td class="c-ctr"><span class="badge b-resigned" style="font-size:9px;">Critical</span></td>
+                  </tr>
+                  <tr>
+                    <td>Tran E</td>
+                    <td class="bold">Agile</td>
+                    <td class="c-ctr">3</td>
+                    <td class="c-ctr">3</td>
+                    <td class="c-ctr">
+                      <div class="mx mx-ok">0</div>
+                    </td>
+                    <td class="c-ctr"><span class="badge b-active" style="font-size:9px;">Met</span></td>
+                  </tr>
+                  <tr>
+                    <td>Le C</td>
+                    <td class="bold">Kubernetes</td>
+                    <td class="c-ctr">2</td>
+                    <td class="c-ctr">3</td>
+                    <td class="c-ctr">
+                      <div class="mx mx-hi">−1.5</div>
+                    </td>
+                    <td class="c-ctr"><span class="badge b-bench" style="font-size:9px;">At-risk</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const tf = { fontFamily: 'Inter, sans-serif' };
+
+    /* ── Skill Category Donut ── */
+    new ApexCharts(document.querySelector('#chartSkillCat'), {
+      chart: { type: 'donut', height: 140, fontFamily: tf.fontFamily },
+      series: [12, 8, 6, 4],
+      labels: ['Technical', 'Management', 'Analysis', 'Tools'],
+      colors: ['#1B7F79', '#3B82F6', '#F59E0B', '#8B5CF6'],
+      dataLabels: { enabled: false },
+      plotOptions: { pie: { donut: { size: '68%' } } },
+      legend: { position: 'bottom', fontSize: '9px' }
+    }).render();
+
+    /* ── Proficiency vs Required: Combo Bar + Line ── */
+    new ApexCharts(document.querySelector('#chartProjCombo'), {
+      chart: { type: 'line', height: 170, toolbar: { show: false }, fontFamily: tf.fontFamily },
+      series: [
+        { name: 'Avg Proficiency', type: 'column', data: [3.2, 2.8, 3.5, 3.8, 4.0] },
+        { name: 'Avg Required', type: 'line', data: [3.8, 3.5, 4.0, 3.5, 4.5] }
+      ],
+      colors: ['#1B7F79', '#EF4444'],
+      stroke: { width: [0, 3], curve: 'smooth', dashArray: [0, 5] },
+      markers: { size: [0, 6] },
+      dataLabels: {
+        enabled: true, enabledOnSeries: [0],
+        formatter: v => v.toFixed(1),
+        style: { fontSize: '10px', colors: ['#fff'] }
+      },
+      xaxis: { categories: ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon'] },
+      yaxis: { min: 0, max: 5, tickAmount: 5, labels: { formatter: v => v.toFixed(1) } },
+      legend: { position: 'top', horizontalAlign: 'left', fontSize: '10px' },
+      annotations: {
+        yaxis: [{
+          y: 3.5, borderColor: '#94A3B8', strokeDashArray: 4,
+          label: { text: 'Min Required', style: { fontSize: '9px', color: '#64748B', background: '#F5F7FA' } }
+        }]
+      }
+    }).render();
+
+
+    /* ── Top Skills HBar — red gradient ── */
+    new ApexCharts(document.querySelector('#chartTopGap'), {
+      chart: { type: 'bar', height: 190, toolbar: { show: false }, fontFamily: tf.fontFamily },
+      series: [{ name: 'Avg Gap', data: [2.1, 1.8, 1.5, 1.2, 0.8, 0.5] }],
+      plotOptions: { bar: { horizontal: true, borderRadius: 4, distributed: true } },
+      colors: ['#7F1D1D', '#991B1B', '#B91C1C', '#DC2626', '#EF4444', '#FCA5A5'],
+      dataLabels: { enabled: true, textAnchor: 'start', style: { fontSize: '10px', colors: ['#fff'] }, formatter: v => '−' + v },
+      xaxis: { categories: ['AWS Cloud', 'Docker', 'Kubernetes', 'SQL', 'React', 'TypeScript'] },
+      legend: { show: false },
+      annotations: {
+        xaxis: [{
+          x: 1, borderColor: '#F59E0B', strokeDashArray: 4,
+          label: { text: 'Risk threshold', style: { fontSize: '9px', color: '#92400E', background: '#FEF3C7' } }
+        }]
+      }
+    }).render();
+  </script>
+
+</body>
+
+</html>

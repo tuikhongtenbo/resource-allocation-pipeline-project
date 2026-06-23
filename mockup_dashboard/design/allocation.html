@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Allocation – Resource &amp; Skill Analytics</title>
+  <link rel="stylesheet" href="shared.css">
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="h-left">
+      <div>
+        <div class="h-title">PROJECT RESOURCE &amp; SKILL ANALYTICS</div>
+        <div class="h-sub">Enterprise Dashboard · Allocation</div>
+      </div>
+    </div>
+    <div class="h-right">
+      <div class="lbl">Last Updated</div>
+      <div class="date">Jun 2026</div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="overview.html" class="nav-tab">Overview</a>
+    <a href="allocation.html" class="nav-tab active">Allocation</a>
+    <a href="skill_gap.html" class="nav-tab">Skill Gap</a>
+    <a href="staffing.html" class="nav-tab">Staffing</a>
+  </nav>
+
+  <main class="main">
+
+    <!-- FILTER BAR -->
+    <div class="fbar mb3">
+      <div class="fbar-lbl">Allocation Period:</div>
+      <select class="fsel">
+        <option>Jan – Jun 2026</option>
+      </select>
+      <div class="fbar-sep"></div>
+      <select class="fsel">
+        <option>Project: All</option>
+      </select>
+      <select class="fsel">
+        <option>Department: All</option>
+      </select>
+      <select class="fsel">
+        <option>Role: All</option>
+      </select>
+    </div>
+
+    <!--
+    LAYOUT: Left Sidebar KPI dọc | Right 3 vùng dọc
+    - Vùng 1 (top): Stacked Area (Trend)
+    - Vùng 2 (mid): 2 charts ngang full-width
+    - Vùng 3 (bot): 2 Tables ngang 50/50
+    Bỏ Utilization Gauge, thứ tự card: Total Alloc Hrs → Avg Hrs/Emp/Day → Utilization Rate → Over-Allocated
+  -->
+    <div style="display:grid; grid-template-columns:155px 1fr; gap:14px; align-items:stretch;">
+
+      <!-- COL 1: KPI dọc (4 cards, bỏ Radial Gauge) -->
+      <div class="stack" style="display:flex; flex-direction:column; height:100%;">
+        <div class="kpi" style="flex:1;">
+          <div class="kpi-lbl">Total Alloc Hrs</div>
+          <div class="kpi-val teal">12,480</div>
+        </div>
+        <div class="kpi" style="flex:1;">
+          <div class="kpi-lbl">Avg Hrs / Emp / Day</div>
+          <div class="kpi-val">6.2<span class="kpi-unit">h</span></div>
+          <div class="kpi-sub">Max: 8h</div>
+        </div>
+        <div class="kpi" style="flex:1;">
+          <div class="kpi-lbl">Utilization Rate</div>
+          <div class="kpi-val">78<span class="kpi-unit">%</span></div>
+        </div>
+        <div class="kpi danger" style="flex:1;">
+          <div class="kpi-lbl">Over-Allocated</div>
+          <div class="kpi-val neg">5 <span class="kpi-unit">emp</span></div>
+          <div class="kpi-sub dn">↑ 2 from last month</div>
+        </div>
+      </div>
+
+      <!-- COL 2: Main content -->
+      <div class="stack">
+
+        <!-- Row 1: Stacked Area Trend (full-width focal point) -->
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title">
+              Allocation Trend by Month — Stacked by Project
+            </div>
+            <div class="tt-wrap">
+              <span class="badge b-tag">Hover for mini-info</span>
+              <div class="tt-box">
+                <div class="tt-hd">Jun 2026 — Alpha CRM</div>
+                <div class="tt-row"><span class="tt-lbl">Hours:</span><span class="tt-val">800h</span></div>
+                <div class="tt-row"><span class="tt-lbl">Headcount:</span><span class="tt-val">12 emp</span></div>
+                <div class="tt-row"><span class="tt-lbl">Over-alloc:</span><span class="tt-val neg">2</span></div>
+              </div>
+            </div>
+          </div>
+          <div id="chartTrend" style="height:160px;"></div>
+        </div>
+
+        <!-- Row 2: HBar by Project (full width) + HBar by Role (full width) — each full page width -->
+        <div style="display:grid; grid-template-columns:38% 62%; gap:14px;">
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">Hours by Project</div>
+              <div class="card-hint">Click → drill-through</div>
+            </div>
+            <div id="chartByProj" style="height:200px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">Hours by Role — Category Color</div>
+            </div>
+            <div id="chartByRole" style="height:200px;"></div>
+          </div>
+        </div>
+
+        <!-- Row 3: 2 Tables — Allocation by Employee (left) + Over-Allocated (right) -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+
+          <!-- Left: Allocation by Employee -->
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">Allocation by Employee</div>
+              <div class="card-hint">Hours per employee this period</div>
+            </div>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Department</th>
+                    <th class="c-ctr">Alloc Hrs</th>
+                    <th>Projects</th>
+                    <th class="c-ctr">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="bold">Nguyen Van A</td>
+                    <td>Development</td>
+                    <td class="c-ctr bold" style="color:var(--teal);">168h</td>
+                    <td><span class="ptag">Alpha</span> <span class="ptag">Beta</span></td>
+                    <td class="c-ctr"><span class="badge b-active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td class="bold">Tran Thi B</td>
+                    <td>Design</td>
+                    <td class="c-ctr bold" style="color:var(--teal);">152h</td>
+                    <td><span class="ptag">Gamma</span></td>
+                    <td class="c-ctr"><span class="badge b-active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td class="bold">Le Minh C</td>
+                    <td>QA</td>
+                    <td class="c-ctr bold" style="color:var(--amb);">144h</td>
+                    <td><span class="ptag">Alpha</span> <span class="ptag">Delta</span></td>
+                    <td class="c-ctr"><span class="badge b-active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td class="bold">Pham Van D</td>
+                    <td>Data</td>
+                    <td class="c-ctr bold">136h</td>
+                    <td><span class="ptag">Beta</span></td>
+                    <td class="c-ctr"><span class="badge b-bench">Bench</span></td>
+                  </tr>
+                  <tr>
+                    <td class="bold">Tran Thi E</td>
+                    <td>Development</td>
+                    <td class="c-ctr bold" style="color:var(--teal);">160h</td>
+                    <td><span class="ptag">Alpha</span> <span class="ptag">Epsilon</span></td>
+                    <td class="c-ctr"><span class="badge b-active">Active</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Over-Allocated Employees — Conditional Format -->
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title" style="color:var(--red);">
+                <div class="c-ico ki-r" style="font-size:12px;">🔴</div>
+                Over-Allocated Employees — Conditional Format
+              </div>
+              <div class="card-hint">🔴 &gt; 8h &nbsp;|&nbsp; 🟡 7–8h</div>
+            </div>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th class="c-ctr">Total Hrs</th>
+                    <th>Projects</th>
+                    <th class="c-ctr">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="tbl-row-red">
+                    <td class="bold">Nguyen Van A</td>
+                    <td>Development</td>
+                    <td>2026-06-15</td>
+                    <td class="c-ctr bold" style="color:var(--red);">10.5h</td>
+                    <td><span class="ptag">Alpha</span> <span class="ptag">Beta</span></td>
+                    <td class="c-ctr"><span class="badge b-resigned">Over</span></td>
+                  </tr>
+                  <tr class="tbl-row-warn">
+                    <td class="bold">Tran Thi B</td>
+                    <td>Design</td>
+                    <td>2026-06-15</td>
+                    <td class="c-ctr bold" style="color:var(--amb);">7.8h</td>
+                    <td><span class="ptag">Gamma</span></td>
+                    <td class="c-ctr"><span class="badge b-onhold">Near</span></td>
+                  </tr>
+                  <tr class="tbl-row-red">
+                    <td class="bold">Le Minh C</td>
+                    <td>QA</td>
+                    <td>2026-06-14</td>
+                    <td class="c-ctr bold" style="color:var(--red);">12.0h</td>
+                    <td><span class="ptag">Alpha</span> <span class="ptag">Delta</span> <span class="ptag">Beta</span>
+                    </td>
+                    <td class="c-ctr"><span class="badge b-resigned">Over</span></td>
+                  </tr>
+                  <tr class="tbl-row-warn">
+                    <td class="bold">Pham Van D</td>
+                    <td>Data</td>
+                    <td>2026-06-13</td>
+                    <td class="c-ctr bold" style="color:var(--amb);">8.2h</td>
+                    <td><span class="ptag">Gamma</span> <span class="ptag">Delta</span></td>
+                    <td class="c-ctr"><span class="badge b-onhold">Near</span></td>
+                  </tr>
+                  <tr class="tbl-row-red">
+                    <td class="bold">Tran Thi E</td>
+                    <td>Development</td>
+                    <td>2026-06-13</td>
+                    <td class="c-ctr bold" style="color:var(--red);">9.5h</td>
+                    <td><span class="ptag">Alpha</span> <span class="ptag">Epsilon</span></td>
+                    <td class="c-ctr"><span class="badge b-resigned">Over</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const tf = { fontFamily: 'Inter, sans-serif' };
+
+    /* ── Stacked Area Trend ── */
+    new ApexCharts(document.querySelector('#chartTrend'), {
+      chart: { type: 'area', height: 160, stacked: true, toolbar: { show: false }, fontFamily: tf.fontFamily, animations: { speed: 700 } },
+      series: [
+        { name: 'Alpha CRM', data: [800, 950, 1100, 1250, 850, 800] },
+        { name: 'Beta ERP', data: [300, 450, 500, 480, 520, 700] },
+        { name: 'Gamma App', data: [200, 150, 300, 400, 450, 500] },
+        { name: 'Delta Web', data: [0, 0, 100, 250, 300, 350] }
+      ],
+      colors: ['#1B7F79', '#10B981', '#3B82F6', '#8B5CF6'],
+      stroke: { curve: 'smooth', width: 2 },
+      fill: { type: 'gradient', gradient: { opacityFrom: 0.65, opacityTo: 0.1 } },
+      dataLabels: { enabled: false },
+      xaxis: { categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] },
+      legend: { position: 'top', horizontalAlign: 'left', fontSize: '11px' },
+      tooltip: { shared: true, intersect: false }
+    }).render();
+
+    /* ── By Project HBar ── */
+    new ApexCharts(document.querySelector('#chartByProj'), {
+      chart: { type: 'bar', height: 200, toolbar: { show: false }, fontFamily: tf.fontFamily },
+      series: [{ name: 'Hours', data: [3420, 2150, 1840, 1200] }],
+      plotOptions: { bar: { horizontal: true, borderRadius: 4, distributed: true, dataLabels: { position: 'bottom' } } },
+      colors: ['#1B7F79', '#145F5A', '#A8D8D4', '#10B981'],
+      dataLabels: { enabled: true, textAnchor: 'start', style: { fontSize: '10px', colors: ['#fff'] }, formatter: v => v.toLocaleString() + 'h', offsetX: 5 },
+      xaxis: { categories: ['Alpha', 'Beta', 'Gamma', 'Delta'] },
+      legend: { show: false }
+    }).render();
+
+    /* ── By Role HBar with category color ── */
+    new ApexCharts(document.querySelector('#chartByRole'), {
+      chart: { type: 'bar', height: 200, toolbar: { show: false }, fontFamily: tf.fontFamily },
+      series: [
+        { name: 'Technical', data: [4500, 2800, 0, 0, 0, 0] },
+        { name: 'Management', data: [0, 0, 1900, 1200, 0, 0] },
+        { name: 'Analysis', data: [0, 0, 0, 0, 800, 600] }
+      ],
+      plotOptions: { bar: { horizontal: true, borderRadius: 3 } },
+      colors: ['#1B7F79', '#F59E0B', '#10B981'],
+      dataLabels: { enabled: false },
+      xaxis: { categories: ['Sr. Developer', 'Mid Developer', 'Proj Manager', 'Scrum Master', 'Sr. BA', 'Mid BA'] },
+      legend: { position: 'top', horizontalAlign: 'left', fontSize: '10px' },
+      tooltip: { shared: true, intersect: false }
+    }).render();
+  </script>
+
+</body>
+
+</html>

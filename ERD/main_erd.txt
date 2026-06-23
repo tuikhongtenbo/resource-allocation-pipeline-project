@@ -1,0 +1,74 @@
+// DIMENSION TABLES
+
+Table DIM_EMPLOYEE {
+  employee_id uuid [pk]
+  team_id uuid [ref: > DIM_TEAM.team_id]
+  full_name varchar
+  department varchar  // Dev / QA / BA / PM
+  rank varchar       // Junior / Mid / Senior / Lead
+  status varchar      // Active / Bench / On-leave
+}
+
+Table DIM_PROJECT {
+  project_id uuid [pk]
+  project_name varchar
+  status varchar      // Active / Completed / On-hold
+}
+
+Table DIM_TEAM {
+  team_id uuid [pk]
+  parent_team_id uuid [ref: > DIM_TEAM.team_id]  // null nếu là main team
+  team_name varchar
+  team_type varchar   // Main / Sub-team
+}
+
+Table DIM_ROLE {
+  role_id uuid [pk]
+  role_name varchar   // BA / Frontend Dev / Backend Dev / QA / PM
+  category varchar    // Technical / Management / Analysis
+}
+
+Table DIM_SKILL {
+  skill_id uuid [pk]
+  skill_name varchar
+  category varchar        // Technical / Soft Skill / Domain
+  is_project_required boolean  // true = bắt buộc của project, false = có thể học thêm
+}
+
+Table DIM_DATE {
+  date_id date [pk]
+  year int
+  month int
+  week int
+}
+
+// FACT TABLES
+
+
+Table FACT_ALLOCATION {
+  allocation_id uuid [pk]
+  employee_id uuid [ref: > DIM_EMPLOYEE.employee_id]
+  project_id uuid [ref: > DIM_PROJECT.project_id]
+  role_id uuid [ref: > DIM_ROLE.role_id]
+  date_id date [ref: > DIM_DATE.date_id]
+  hours_per_day decimal   // số giờ thực tế trong ngày (tổng <= 8h)
+
+  Note: 'Tổng allocation_pct của 1 nhân viên trong 1 ngày <= 100%'
+}
+
+Table FACT_SKILL_ASSESSMENT {
+  assessment_id uuid [pk]
+  employee_id uuid [ref: > DIM_EMPLOYEE.employee_id]
+  skill_id uuid [ref: > DIM_SKILL.skill_id]
+  project_id uuid [ref: > DIM_PROJECT.project_id]
+  date_id date [ref: > DIM_DATE.date_id]
+  proficiency_level int   // mức hiện tại của nhân viên (1-5)
+  required_level int      // mức yêu cầu của role (1-5)
+  Note: 'Nếu skill là project_required và proficiency = 0 thì skill_fit_score = 0'
+}
+
+  Table PROJECT_REQUIREMENT{
+  project_id uuid [ref: > DIM_PROJECT.project_id]
+  role_id uuid [ref: > DIM_ROLE.role_id]
+  skill_id uuid [ref: > DIM_SKILL.skill_id]
+  }

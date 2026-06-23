@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLAP Data Model ERD — Star Schema</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef1f5;
+            background-image: radial-gradient(#c8cdd6 1px, transparent 1px);
+            background-size: 22px 22px;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ── Canvas ─────────────────────────────────────────── */
+        .erd-wrap {
+            position: relative;
+            width: 1200px;
+            height: 1180px;
+        }
+
+        /* ── SVG connector layer ─────────────────────────────── */
+        .erd-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        .ln        { stroke: #8a9bb0; stroke-width: 2; fill: none; }
+        .ln-dash   { stroke: #e05c4a; stroke-width: 2; fill: none; stroke-dasharray: 7 5; }
+
+        /* ── Table cards ─────────────────────────────────────── */
+        .tbl {
+            position: absolute;
+            width: 240px;
+            background: #fff;
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+            z-index: 10;
+        }
+        .tbl-fact { width: 280px; }
+
+        /* Header */
+        .hd {
+            position: relative;
+            padding: 11px 44px 11px 12px;
+            font-weight: 700;
+            font-size: 13.5px;
+            letter-spacing: .3px;
+        }
+        .sub {
+            font-size: 10.5px;
+            font-weight: 400;
+            font-style: italic;
+            color: #666;
+            padding: 4px 12px 5px;
+            border-bottom: 1px solid rgba(0,0,0,0.07);
+            background: rgba(255,255,255,0.55);
+        }
+
+        /* Badge */
+        .badge {
+            position: absolute;
+            top: 9px; right: 8px;
+            font-size: 9px;
+            font-weight: 700;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            letter-spacing: .5px;
+            opacity: .85;
+        }
+
+        /* Rows */
+        .rows { padding: 3px 0; }
+        .row  {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 12px;
+            font-size: 12.5px;
+        }
+        .row:hover { background: #f6f8fa; }
+        .col-l { display: flex; align-items: center; gap: 6px; }
+        .col-r { font-family: monospace; font-size: 11.5px; color: #8a97a5; }
+        .fk-tag {
+            font-size: 10px;
+            font-weight: 700;
+            color: #5090e0;
+            background: #eaf2ff;
+            padding: 1px 5px;
+            border-radius: 3px;
+            margin-left: 4px;
+        }
+
+        /* Index block */
+        .ix-head {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            color: #6a7a8a;
+            padding: 5px 12px 4px;
+            background: #f4f6f8;
+            border-top: 1px solid #eaeef2;
+            border-bottom: 1px solid #eaeef2;
+        }
+        .ix-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px 6px;
+            font-size: 12px;
+            color: #555;
+        }
+
+        /* ══ Table positions & colours ══ */
+
+        /* DIM_DATE — sky blue, top center */
+        .dim-date           { border: 1.5px solid #c7f902; top: 150px; left: 480px; }
+        .dim-date .hd       { background: #e8fb9b; color: #987408; }
+        .dim-date .badge    { background: #7fa902; }    
+
+        /* FACT — blue center */
+        .fact               { border: 1.5px solid #a5c8e8; top: 450px; left: 460px; }
+        .fact .hd           { background: #e2f0fb; color: #1f5e9e; }
+        .fact .badge        { background: #2a72bc; }
+
+        /* DIM_EMPLOYEES — pink, left */
+        .dim-emp            { border: 1.5px solid #dea8b8; top: 340px; left: 30px; }
+        .dim-emp .hd        { background: #fce8ef; color: #a83055; }
+        .dim-emp .badge     { background: #c45070; }
+
+        /* DIM_PROJECTS — violet, right */
+        .dim-proj           { border: 1.5px solid #c9b5e0; top: 340px; left: 940px; }
+        .dim-proj .hd       { background: #ede4fb; color: #7035b8; }
+        .dim-proj .badge    { background: #8045c8; }
+
+        /* BRIDGE_EMP — green, bottom-left */
+        .br-emp             { border: 1.5px solid #9fd8b2; top: 670px; left: 80px; }
+        .br-emp .hd         { background: #e3f8ec; color: #227a4a; }
+        .br-emp .badge      { background: #2d9a5d; }
+
+        /* BRIDGE_PROJ — teal, bottom-right */
+        .br-proj            { border: 1.5px solid #8fd0de; top: 670px; left: 880px; }
+        .br-proj .hd        { background: #e0f6fb; color: #1a7a92; }
+        .br-proj .badge     { background: #229ab5; }
+
+        /* DIM_SKILLS — indigo, bottom center */
+        .dim-sk             { border: 1.5px solid #a8b8e0; top: 890px; left: 480px; }
+        .dim-sk .hd         { background: #e5eafb; color: #3040a0; }
+        .dim-sk .badge      { background: #4055c0; }
+
+        /* ── Icons ─────────────────────────────────────────── */
+        .ico { display:inline-block; width:13px; height:13px; flex-shrink:0; }
+        .ico-key  { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23f0a030' stroke-width='2.2' viewBox='0 0 24 24'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='M12 15h9M17 15v-2.5'/%3E%3C/svg%3E") no-repeat center/contain; }
+        .ico-fk   { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%235090e0' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M7 17 17 7M7 7h10v10'/%3E%3C/svg%3E") no-repeat center/contain; }
+        .ico-uq   { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23888' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M4 6h16M4 12h16M10 18h4'/%3E%3C/svg%3E") no-repeat center/contain; }
+        .ico-col  { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23aab' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E") no-repeat center/contain; }
+
+        /* ── Legend ─────────────────────────────────────────── */
+        .legend {
+            position: absolute;
+            top: 100px; right: 16px;
+            background: #fff;
+            border: 1px solid #d5dae2;
+            border-radius: 7px;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #555;
+            z-index: 20;
+        }
+        .legend-title { font-weight: 700; margin-bottom: 8px; color: #333; font-size: 12px; }
+        .legend-item  { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+        .legend-item:last-child { margin-bottom: 0; }
+        .lg-line { width: 34px; height: 2px; }
+        .lg-solid { background: #8a9bb0; }
+        .lg-dash  { border-bottom: 2px dashed #e05c4a; height: 0; }
+
+        /* ── Annotation ─────────────────────────────────────── */
+        .annotation {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            border: 1px solid #d5dae2;
+            border-radius: 8px;
+            padding: 12px 22px;
+            font-size: 12.5px;
+            color: #555;
+            max-width: 800px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            z-index: 20;
+            white-space: nowrap;
+        }
+        .annotation code {
+            background: #f0f3f7;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 12px;
+            color: #334;
+        }
+    </style>
+</head>
+<body>
+<div class="erd-wrap">
+
+    <!--
+    ════════════ COORDINATE MAP ════════════
+    DIM_DATE   : L=480, T=20,  W=240  → centerX=600, bottom≈240
+    FACT       : L=460, T=310, W=280  → centerX=600, top=310, right=740, bottom≈610
+    DIM_EMP    : L=30,  T=340, W=240  → right=270,  centerX=150, centerY≈460, bottom≈570
+    DIM_PROJ   : L=940, T=340, W=240  → left=940,   centerX=1060,centerY≈460, bottom≈570
+    BR_EMP     : L=80,  T=670, W=240  → right=320,  centerX=200, centerY≈760, top=670
+    BR_PROJ    : L=880, T=670, W=240  → left=880,   centerX=1000,centerY≈760, top=670
+    DIM_SKILLS : L=480, T=890, W=240  → centerX=600, top=890
+    ════════════════════════════════════════
+    -->
+    <svg class="erd-svg">
+        <defs>
+            <!-- Crow's foot (many end, points right) -->
+            <marker id="cf" markerWidth="14" markerHeight="14" refX="12" refY="5" viewBox="0 0 14 10">
+                <path d="M1 5 L12 5 M6 5 L12 0 M6 5 L12 10" stroke="#8a9bb0" fill="none" stroke-width="1.8"/>
+            </marker>
+            <!-- Crow's foot reversed (points left) -->
+            <marker id="cfL" markerWidth="14" markerHeight="14" refX="2" refY="5" viewBox="0 0 14 10">
+                <path d="M13 5 L2 5 M8 5 L2 0 M8 5 L2 10" stroke="#8a9bb0" fill="none" stroke-width="1.8"/>
+            </marker>
+            <!-- Crow's foot pointing down -->
+            <marker id="cfD" markerWidth="14" markerHeight="14" refX="5" refY="12" viewBox="0 0 10 14">
+                <path d="M5 1 L5 12 M5 7 L0 12 M5 7 L10 12" stroke="#8a9bb0" fill="none" stroke-width="1.8"/>
+            </marker>
+            <!-- Crow's foot pointing up -->
+            <marker id="cfU" markerWidth="14" markerHeight="14" refX="5" refY="2" viewBox="0 0 10 14">
+                <path d="M5 13 L5 2 M5 7 L0 2 M5 7 L10 2" stroke="#8a9bb0" fill="none" stroke-width="1.8"/>
+            </marker>
+            <!-- Inactive crow's foot pointing right -->
+            <marker id="cfRed" markerWidth="14" markerHeight="14" refX="12" refY="5" viewBox="0 0 14 10">
+                <path d="M1 5 L12 5 M6 5 L12 0 M6 5 L12 10" stroke="#e05c4a" fill="none" stroke-width="1.8"/>
+            </marker>
+            <!-- One-bar (1 side) — vertical -->
+            <marker id="one" markerWidth="8" markerHeight="14" refX="4" refY="5" viewBox="0 0 8 10">
+                <line x1="4" y1="0" x2="4" y2="10" stroke="#8a9bb0" stroke-width="1.8"/>
+            </marker>
+            <marker id="oneRed" markerWidth="8" markerHeight="14" refX="4" refY="5" viewBox="0 0 8 10">
+                <line x1="4" y1="0" x2="4" y2="10" stroke="#e05c4a" stroke-width="1.8"/>
+            </marker>
+        </defs>
+
+        <!-- ── Line 0: DIM_DATE → FACT_ALLOCATION (1-to-many, straight down) ── -->
+        <!-- DIM_DATE bottom center: (600, 240) → FACT top center: (600, 310) -->
+        <path class="ln" d="M 600 300 L 600 450"
+              marker-start="url(#one)" marker-end="url(#cfD)"/>
+
+        <!-- ── Line 1: DIM_EMPLOYEES → FACT_ALLOCATION (INACTIVE, red dashed) ── -->
+        <!-- DIM_EMP right: (270, 430) → FACT left: (460, 380) via bent path -->
+        <path class="ln-dash" d="M 270 460 L 360 460 L 360 558 L 460 558"
+              marker-start="url(#oneRed)" marker-end="url(#cfRed)"/>
+        <!-- "Inactive" label -->
+        <rect x="330" y="500" width="62" height="18" rx="3" fill="#fff" stroke="#f0c0bc" stroke-width="1"/>
+        <text x="360" y="512" fill="#e05c4a" font-size="11" font-weight="700" text-anchor="middle">Inactive</text>
+
+        <!-- ── Line 2: DIM_PROJECTS → FACT_ALLOCATION (active) ── -->
+        <!-- DIM_PROJ left: (940, 430) → FACT right: (740, 380) -->
+        <path class="ln" d="M 940 530 L 840 530 L 840 530 L 740 530"
+              marker-start="url(#one)" marker-end="url(#cfL)"/>
+
+        <!-- ── Line 3: DIM_EMPLOYEES → BRIDGE_EMP_SKILL ── -->
+        <!-- DIM_EMP bottom: (150, 570) → BR_EMP top: (200, 670) -->
+        <path class="ln" d="M 150 570 L 150 620 L 200 620 L 200 670"
+              marker-start="url(#one)" marker-end="url(#cfD)"/>
+
+        <!-- ── Line 4: DIM_SKILLS → BRIDGE_EMP_SKILL ── -->
+        <!-- DIM_SKILLS left: (480, 920) → BR_EMP right: (320, 740) -->
+        <path class="ln" d="M 480 920 L 380 920 L 380 750 L 320 750"
+              marker-start="url(#one)" marker-end="url(#cfL)"/>
+
+        <!-- ── Line 5: DIM_PROJECTS → BRIDGE_PROJ_SKILL ── -->
+        <!-- DIM_PROJ bottom: (1060, 570) → BR_PROJ top: (1000, 670) -->
+        <path class="ln" d="M 1060 570 L 1060 620 L 1000 620 L 1000 670"
+              marker-start="url(#one)" marker-end="url(#cfD)"/>
+
+        <!-- ── Line 6: DIM_SKILLS → BRIDGE_PROJ_SKILL ── -->
+        <!-- DIM_SKILLS right: (720, 930) → BR_PROJ left: (880, 740) -->
+        <path class="ln" d="M 720 930 L 820 930 L 820 750 L 880 750"
+              marker-start="url(#one)" marker-end="url(#cf)"/>
+    </svg>
+
+    <!-- ════════════════════ LEGEND ════════════════════ -->
+    <div class="legend">
+        <div class="legend-title">Relationship</div>
+        <div class="legend-item"><div class="lg-line lg-solid"></div> Active (1 → *)</div>
+        <div class="legend-item"><div class="lg-line lg-dash"></div> Inactive (1 → *)</div>
+    </div>
+
+    <!-- ════════════════════ TABLES ════════════════════ -->
+
+    <!-- DIM_DATE  (top center) -->
+    <div class="tbl dim-date">
+        <div class="hd">DIM_DATE <span class="badge">DIM</span></div>
+        <div class="sub">Dimension: Date Calendar</div>
+        <div class="rows">
+            <div class="row"><div class="col-l"><span class="ico ico-key"></span> Date</div><div class="col-r">date</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> Year</div><div class="col-r">int</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> Quarter</div><div class="col-r">int</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> Month</div><div class="col-r">int</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> Day</div><div class="col-r">int</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> IsWeekend</div><div class="col-r">bit</div></div>
+        </div>
+    </div>
+
+    <!-- FACT_ALLOCATION  (center) -->
+    <div class="tbl tbl-fact fact">
+        <div class="hd">FACT_ALLOCATION <span class="badge">FACT</span></div>
+        <div class="sub">Fact: Employee Project Allocation</div>
+        <div class="rows">
+            <div class="row"><div class="col-l"><span class="ico ico-key"></span> Project_ID</div><div class="col-r">int</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-key"></span> Employee_ID</div><div class="col-r">int</div></div>
+            <div class="row">
+                <div class="col-l"><span class="ico ico-fk"></span> From <span class="fk-tag">FK→Date</span></div>
+                <div class="col-r">date</div>
+            </div>
+            <div class="row">
+                <div class="col-l"><span class="ico ico-fk"></span> To <span class="fk-tag">FK→Date</span></div>
+                <div class="col-r">date</div>
+            </div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> RA</div><div class="col-r">decimal(5,2)</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> actual_hours</div><div class="col-r">decimal(6,2)?</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> actual_working_days</div><div class="col-r">int?</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> total_working_days</div><div class="col-r">int?</div></div>
+        </div>
+        <div class="ix-head">Indexes</div>
+        <div class="ix-row"><span class="ico ico-key"></span> Project_ID, Employee_ID, From</div>
+    </div>
+
+    <!-- DIM_EMPLOYEES  (left) -->
+    <div class="tbl dim-emp">
+        <div class="hd">DIM_EMPLOYEES <span class="badge">DIM</span></div>
+        <div class="sub">Dimension: Employee Master Data</div>
+        <div class="rows">
+            <div class="row"><div class="col-l"><span class="ico ico-key"></span> id</div><div class="col-r">int</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> name</div><div class="col-r">nvarchar(100)</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> department</div><div class="col-r">nvarchar(50)?</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> role</div><div class="col-r">nvarchar(50)?</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> team</div><div class="col-r">nvarchar(50)?</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> job_rank</div><div class="col-r">nvarchar(20)?</div></div>
+        </div>
+    </div>
+
+    <!-- DIM_PROJECTS  (right) -->
+    <div class="tbl dim-proj">
+        <div class="hd">DIM_PROJECTS <span class="badge">DIM</span></div>
+        <div class="sub">Dimension: Project Master Data</div>
+        <div class="rows">
+            <div class="row"><div class="col-l"><span class="ico ico-key"></span> id</div><div class="col-r">int</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> name</div><div class="col-r">nvarchar(100)</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> status</div><div class="col-r">nvarchar(20)?</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> rank</div><div class="col-r">tinyint?</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> team_size</div><div class="col-r">int?</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> start_date</div><div class="col-r">date?</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> end_date</div><div class="col-r">date?</div></div>
+        </div>
+    </div>
+
+    <!-- BRIDGE_EMP_SKILL  (bottom-left) -->
+    <div class="tbl br-emp">
+        <div class="hd">BRIDGE_EMP_SKILL <span class="badge">BRIDGE</span></div>
+        <div class="sub">Bridge: Employee ↔ Skills</div>
+        <div class="rows">
+            <div class="row"><div class="col-l"><span class="ico ico-key"></span> id</div><div class="col-r">int</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-fk"></span> Employee_ID</div><div class="col-r">int</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-fk"></span> Skill_ID</div><div class="col-r">int</div></div>
+        </div>
+        <div class="ix-head">Indexes</div>
+        <div class="ix-row"><span class="ico ico-uq"></span> Employee_ID, Skill_ID</div>
+    </div>
+
+    <!-- BRIDGE_PROJ_SKILL  (bottom-right) -->
+    <div class="tbl br-proj">
+        <div class="hd">BRIDGE_PROJ_SKILL <span class="badge">BRIDGE</span></div>
+        <div class="sub">Bridge: Project ↔ Skills</div>
+        <div class="rows">
+            <div class="row"><div class="col-l"><span class="ico ico-key"></span> id</div><div class="col-r">int</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-fk"></span> Project_ID</div><div class="col-r">int</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-fk"></span> Skill_ID</div><div class="col-r">int</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> Is_Must_Have</div><div class="col-r">bit</div></div>
+        </div>
+        <div class="ix-head">Indexes</div>
+        <div class="ix-row"><span class="ico ico-uq"></span> Project_ID, Skill_ID</div>
+    </div>
+
+    <!-- DIM_SKILLS  (bottom center) -->
+    <div class="tbl dim-sk">
+        <div class="hd">DIM_SKILLS <span class="badge">DIM</span></div>
+        <div class="sub">Dimension: Skill Catalog</div>
+        <div class="rows">
+            <div class="row"><div class="col-l"><span class="ico ico-key"></span> id</div><div class="col-r">int</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> name</div><div class="col-r">nvarchar(100)</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> type</div><div class="col-r">nvarchar(30)?</div></div>
+            <div class="row"><div class="col-l"><span class="ico ico-col"></span> role</div><div class="col-r">nvarchar(50)?</div></div>
+        </div>
+    </div>
+
+    <!-- ════════════════════ ANNOTATION ════════════════════ -->
+    <!-- <div class="annotation">
+        <strong>Star Schema · Power BI Model</strong> &nbsp;|&nbsp;
+        <code>FACT_ALLOCATION</code> at center &nbsp;·&nbsp;
+        <code>DIM_DATE</code> resolves time intelligence &nbsp;·&nbsp;
+        <code>DIM_EMPLOYEES → FACT</code> = Inactive (breaks undirected cycle) &nbsp;·&nbsp;
+        Many-to-Many skills via <code>BRIDGE</code> tables
+    </div> -->
+
+</div>
+</body>
+</html>
