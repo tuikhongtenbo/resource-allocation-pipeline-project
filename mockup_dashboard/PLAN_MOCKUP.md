@@ -255,7 +255,7 @@ Mockup thiết kế: [overview.html](file:///E:/Study/SAC/Task_projects/resource
 
 - **Header Bar**: Tiêu đề "RESOURCE ALLOCATION ANALYTICS", subtitle "Enterprise Dashboard · Overview" ở góc trái, ngày cập nhật "Jun 2026" ở góc phải.
 - **Top Tab Navigation**: Dãy tab điều hướng ngang gồm `Overview` (active), `Allocation`, `Skill Gap`, `Staffing`.
-- **Filter Bar**: Nằm ngang bên dưới navigation, gồm slicer chọn `Year` (2026/2025), `Month` (All), `Project Status` (All) và `Emp Status` (All).
+- **Filter Bar**: Nằm ngang bên dưới navigation, gồm slicer chọn `Year` (2026/2025), `Month` (All), `Department` (All), `Project` (All), `Project Status` (All) và `Emp Status` (All).
 - **KPI Strip (Hàng trên cùng)**: Grid 6 cột chứa 6 thẻ KPI chính:
   1. `Total Employees` (45)
   2. `Active` (32) — highlight xanh lá (`pos`)
@@ -265,9 +265,10 @@ Mockup thiết kế: [overview.html](file:///E:/Study/SAC/Task_projects/resource
   6. `Avg Proficiency` (3.2 / 5, Subtitle: Required avg: 3.8)
 - **Main Area (Chia 2 cột chính lệch nhau: Cột Trái rộng | Cột Phải hẹp 210px)**:
   - **Cột Trái (Main Charts)**:
-    - **Hàng 1 (Grid chia tỷ lệ 3:2)**:
-      - *Trái (60%)*: Biểu đồ Area Chart (`#chartAvgAlloc`) `Avg Allocation Hours by Month` hiển thị trend số giờ phân bổ trung bình.
-      - *Phải (40%)*: Biểu đồ Treemap (`#chartAllocDept`) `Total Alloc by Department`.
+    - **Hàng 1 (Grid chia tỷ lệ 2:1.5:1.5)**:
+      - *Trái (40%)*: Biểu đồ Area Chart (`#chartAvgAlloc`) `Avg Allocation Hours by Month` hiển thị trend số giờ phân bổ trung bình.
+      - *Giữa (30%)*: Biểu đồ Horizontal Bar Chart (`#chartEmpProj`) `Total Employee by Project`.
+      - *Phải (30%)*: Biểu đồ Treemap (`#chartEmpDept`) `Total Employee by Department`.
     - **Hàng 2 (Grid 2 thẻ song song)**:
       - *Trái*: Biểu đồ Horizontal Bar Chart (`#chartTopProj`) `Top 5 Projects by Hours` hiển thị số giờ của top 5 dự án.
       - *Phải*: Biểu đồ Horizontal Bar Chart (`#chartSkillsReq`) `Top 5 Skills Required`.
@@ -284,20 +285,17 @@ Mockup thiết kế: [allocation.html](file:///E:/Study/SAC/Task_projects/resour
 **Bố cục tổng quan:**
 
 - **Header Bar & Top Tabs**: Giống trang Overview, với tab `Allocation` được active.
-- **Filter Bar**: Slicer chọn `Allocation Period` (Jan – Jun 2026) tách biệt, ngăn cách bằng thanh chia với các filter `Project`, `Department`, `Role`.
+- **Filter Bar**: Slicer chọn `Allocation Period` (Jan – Jun 2026) tách biệt, ngăn cách bằng thanh chia với các filter `Project`, `Department`, `Role`, `Skill Category`, `Project Status`, và `Emp Status`.
 - **Main Layout (Chia 2 cột dọc: Cột KPI trái 155px | Cột nội dung phải rộng)**:
-  - **Cột Trái (Sidebar KPI dọc)**: Chứa 3 thẻ KPI xếp chồng đứng:
-    1. `Total Alloc Hrs` (12,480) — màu teal nổi bật.
-    2. `Avg Hrs / Emp / Day` (6.2h, Subtitle: Max: 8h).
-    3. `Over-Allocated` (5 emp) — highlight đỏ (`danger` / `neg`) cảnh báo.
-  - **Cột Phải (Nội dung chính)**:
-    - **Row 1**: Biểu đồ Stacked Area Chart lớn (`#chartTrend`) `Allocation Trend by Month — Stacked by Project` hiển thị trend số giờ của từng dự án theo tháng (Jan - Jun) với hiệu ứng tooltip hiển thị chi tiết (ví dụ: Jun 2026 - Alpha CRM: 800h, 12 emp, 2 over-allocated).
-    - **Row 2**: Grid chia tỉ lệ (38% Trái | 62% Phải):
-      - *Trái*: Biểu đồ Horizontal Bar Chart (`#chartByProj`) `Hours by Project` hiển thị phân bổ giờ làm việc theo dự án, cho phép click để xem chi tiết.
-      - *Phải*: Biểu đồ Grouped Horizontal Bar Chart (`#chartByRole`) `Hours by Role — Category Color` phân nhóm vai trò và tô màu theo nhóm chuyên môn (Technical, Management, Analysis).
-    - **Row 3**: Grid chia 2 bảng dữ liệu song song (50% Trái | 50% Phải):
-      - *Trái*: Bảng `Allocation by Employee` liệt kê danh sách nhân viên, bộ phận, tổng số giờ phân bổ trong kỳ, các dự án đang tham gia và trạng thái hiện tại.
-      - *Phải*: Bảng `Over-Allocated Employees — Conditional Format` tự động highlight các dòng có nhân viên bị quá tải bằng màu nền (Màu đỏ `tbl-row-red` cho > 8h/ngày, màu vàng `tbl-row-warn` cho mức 7-8h/ngày cận quá tải).
+  - **Cột Trái (KPIs)**: 4 thẻ KPI xếp dọc (`Total Alloc Hrs`, `Avg Hrs/Emp/Day`, `Over-Allocated`, `Alloc on Inactive Proj` đỏ cảnh báo).
+  - **Cột Phải (Main Content)**:
+    - **Hàng 1**: Biểu đồ Stacked Area Chart (`#chartTrend`) `Allocation Trend by Month — Stacked by Project`.
+    - **Hàng 2**: Grid 2 cột chia tỷ lệ `38% - 62%`.
+      - *Trái*: Biểu đồ Horizontal Bar Chart (`#chartByProj`) `Hours by Project`.
+      - *Phải*: Biểu đồ Horizontal Bar Chart (`#chartByRole`) `Hours by Role` theo Category Color.
+    - **Hàng 3**: Grid 2 cột chia tỷ lệ `50% - 50%`.
+      - *Trái*: Biểu đồ Scatter Plot (`#chartScatter`) `Project Skill Alignment` (Requirement vs Proficiency).
+      - *Phải*: Bảng dữ liệu `Over-Allocated Employees` có áp dụng conditional format cho các dòng nhân viên vượt giờ chuẩn.
 
 ---
 
@@ -311,17 +309,16 @@ Mockup thiết kế: [skill_gap.html](file:///E:/Study/SAC/Task_projects/resourc
 - **Dual Slicer Note**: Dòng thông báo màu vàng trên cùng giúp phân tách rõ ràng snapshot dữ liệu kỹ năng (`Skill As-of Date` - ví dụ Jun 2026) với khoảng thời gian phân bổ (`Allocation Period` - ví dụ Jan - Jun 2026).
 - **Main Layout (Chia 2 cột dọc: Cột Filter trái 165px | Cột nội dung phải rộng)**:
   - **Cột Trái (Sidebar Filter & Legend)**:
-    - *Panel 1 (Filters)*: Danh sách dropdown chọn nhanh Project, Skill Category, Role, Department.
-    - *Panel 2 (Gap Legend)*: Giải thích các mức gap tương ứng với màu sắc heatmap (Met: xanh lá, Partial: vàng cam, At-risk: cam nhạt, Critical: đỏ).
-    - *Card 3 (Skill Distribution)*: Biểu đồ Donut Chart nhỏ (`#chartSkillCat`) hiển thị cơ cấu kỹ năng theo nhóm danh mục (Technical, Management, Analysis, Tools).
+    - **Filter Panel (Trái)**: Các dropdown slicer `Project`, `Project Status`, `Skill Category`, `Role`, `Department`, và `Emp Status`. Kèm theo 1 bảng chú giải màu `Gap Legend` và 1 biểu đồ Donut nhỏ `Skill Distribution`.
   - **Cột Phải (Nội dung chính)**:
     - **Row 1**: Grid 3 thẻ KPI nằm ngang:
       1. `Avg Skill Gap` (-0.6, Subtitle: Required 3.8 vs Actual 3.2) — highlight đỏ (`danger` / `neg`).
       2. `Project Readiness` (72%) — màu teal.
       3. `Total Gap Count` (28) — highlight vàng (`warn`).
     - **Row 2**: Biểu đồ Combo Chart (`#chartProjCombo`) `Proficiency (Bar) vs Required Level (Line) — by Project` so sánh thực tế và yêu cầu trung bình của các dự án, có đường giới hạn nét đứt `Min Required` ở mốc 3.5.
-    - **Row 3**: Grid chia tỉ lệ (33% Trái | 67% Phải):
-      - *Trái*: Biểu đồ Horizontal Bar Chart (`#chartTopGap`) `Top Skills with Gap` hiển thị các kỹ năng thiếu hụt nhiều nhất, tô màu theo gradient đỏ từ đậm đến nhạt và có đường nét đứt `Risk threshold` ở mức 1.
+    - **Hàng 4 (Biểu đồ & Gap)**: Grid 2 cột lệch.
+    - *Trái*: Biểu đồ Horizontal Bar Chart (`#chartTopGap`) `Top Skills with Gap`.
+    - *Phải*: Biểu đồ Horizontal Bar Chart (`#chartLowReady`) `Lower Readiness Projects`. đến nhạt và có đường nét đứt `Risk threshold` ở mức 1.
       - *Phải*: Bảng `Skill–Employee Gap Matrix` đóng vai trò là một Heatmap thu nhỏ. Cột `Gap` được định dạng có màu nền trực quan dựa trên mức độ thiếu hụt kỹ năng của từng nhân viên đối với kỹ năng tương ứng (xanh lá `mx-ok` cho Met, cam `mx-mid` cho Partial, cam nhạt `mx-hi` cho At-risk, đỏ `mx-crit` cho Critical).
 
 ---
@@ -333,16 +330,17 @@ Mockup thiết kế: [staffing.html](file:///E:/Study/SAC/Task_projects/resource
 **Bố cục tổng quan:**
 
 - **Header Bar & Top Tabs**: Giống các trang khác, với tab `Staffing` được active.
-- **Filter Bar**: Dãy slicer nằm ngang gồm Department, Rank, Status, Team, Project và **thanh tìm kiếm trực quan** (`🔍 Search employee…`) nằm ở góc phải để lọc nhanh danh sách.
+- **Filter Bar**: Nằm dưới navigation, gồm slicer chọn `Department`, `Team`, `Rank`, ngăn cách bởi vạch chia với `Project`, `Project Status`, tiếp tục ngăn cách với `Emp Status` và 1 thanh tìm kiếm (Search bar) cuối cùng.
 - **Main Layout (Chia 3 tầng dọc)**:
   - **Row 1 (KPI Mini Strip)**: Grid 4 cột hiển thị tóm tắt:
     1. `Total Employees` (45)
     2. `Active` (32) — highlight xanh lá (`pos`)
     3. `On Bench` (5) — highlight vàng (`warn`)
     4. `Teams` (6)
-  - **Row 2 (Hàng Charts nhỏ phụ trợ)**: Grid 3 cột đều nhau (`1fr 1fr 1fr`):
-    - *Cột 1*: Biểu đồ Vertical Bar Chart compact (`#chartDept`) `Headcount by Department` hiển thị số lượng nhân sự theo phòng ban.
-    - *Cột 2*: Biểu đồ Vertical Bar Chart compact (`#chartRank`) `Headcount by Rank` hiển thị số lượng nhân sự theo cấp bậc (Junior, Mid, Senior, Lead) chuyển sắc độ màu Steel Teal tăng dần.
+  - **Hàng 2 (Biểu đồ thành phần)**: Grid 3 thẻ ngang bằng nhau.
+  1. *Trái*: Biểu đồ Vbar (`#chartProj`) `Headcount by Project`.
+  2. *Giữa*: Biểu đồ Donut (`#chartStatus`) `Employee Status`.
+  3. *Phải*: Biểu đồ Vbar (`#chartRank`) `Headcount by Rank`.#chartRank`) `Headcount by Rank` hiển thị số lượng nhân sự theo cấp bậc (Junior, Mid, Senior, Lead) chuyển sắc độ màu Steel Teal tăng dần.
     - *Cột 3*: Biểu đồ Treemap Chart (`#chartTreemap`) `Headcount by Project` thể hiện quy mô nhân lực của từng dự án dưới dạng các khối màu diện tích.
   - **Row 3 (Focal Point - Bảng Directory Full-width)**: Bảng `Employee Directory — Full List` chiếm toàn bộ chiều rộng bên dưới:
     - Bảng hỗ trợ cuộn dọc (`overflow-y: auto`), cho phép sort theo từng tiêu đề cột và có nút `Export CSV`.

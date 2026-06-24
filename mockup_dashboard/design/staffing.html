@@ -40,16 +40,21 @@
         <option>Department: All</option>
       </select>
       <select class="fsel">
-        <option>Rank: All</option>
-      </select>
-      <select class="fsel">
-        <option>Status: All</option>
-      </select>
-      <select class="fsel">
         <option>Team: All</option>
       </select>
       <select class="fsel">
+        <option>Rank: All</option>
+      </select>
+      <div class="fbar-sep"></div>
+      <select class="fsel">
         <option>Project: All</option>
+      </select>
+      <select class="fsel">
+        <option>Project Status: All</option>
+      </select>
+      <div class="fbar-sep"></div>
+      <select class="fsel">
+        <option>Emp Status: All</option>
       </select>
       <div class="fbar-sep"></div>
       <div class="search-wrap">
@@ -89,12 +94,20 @@
     <!-- ROW 2: 3 charts ngang nhau -->
     <div class="g3 mb3">
 
-      <!-- Vbar compact: By Department -->
+      <!-- Vbar compact: By Project -->
       <div class="card">
         <div class="card-hd">
-          <div class="card-title">Headcount by Department</div>
+          <div class="card-title">Headcount by Project</div>
         </div>
-        <div id="chartDept" style="height:180px;"></div>
+        <div id="chartProj" style="height:180px;"></div>
+      </div>
+
+      <!-- Donut: Employee Status -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">Employee Status</div>
+        </div>
+        <div id="chartStatus" style="height:180px;"></div>
       </div>
 
       <!-- Vbar compact: By Rank -->
@@ -103,14 +116,6 @@
           <div class="card-title">Headcount by Rank</div>
         </div>
         <div id="chartRank" style="height:180px;"></div>
-      </div>
-
-      <!-- Treemap: Headcount by Project -->
-      <div class="card">
-        <div class="card-hd">
-          <div class="card-title">Headcount by Project</div>
-        </div>
-        <div id="chartTreemap" style="height:180px;"></div>
       </div>
 
     </div>
@@ -253,17 +258,28 @@
   <script>
     const tf = { fontFamily: 'Inter, sans-serif' };
 
-    /* ── By Dept Vbar ── */
-    new ApexCharts(document.querySelector('#chartDept'), {
+    /* ── Headcount by Project (Vbar) ── */
+    new ApexCharts(document.querySelector('#chartProj'), {
       chart: { type: 'bar', height: 180, toolbar: { show: false }, fontFamily: tf.fontFamily },
-      series: [{ name: 'Employees', data: [15, 10, 8, 7, 5] }],
+      series: [{ name: 'Employees', data: [12, 9, 7, 5, 4] }],
       plotOptions: { bar: { borderRadius: 4, distributed: true, columnWidth: '50%' } },
       colors: ['#1B7F79', '#145F5A', '#A8D8D4', '#10B981', '#3B82F6'],
       dataLabels: { enabled: true, style: { fontSize: '11px', colors: ['#fff'] } },
-      xaxis: { categories: ['Dev', 'QA', 'BA', 'Design', 'Data'] },
+      xaxis: { categories: ['Alpha', 'Beta', 'Gamma', 'Delta', 'Eps'] },
       legend: { show: false },
       yaxis: { show: false },
       grid: { yaxis: { lines: { show: false } } }
+    }).render();
+
+    /* ── Employee Status (Donut) ── */
+    new ApexCharts(document.querySelector('#chartStatus'), {
+      chart: { type: 'donut', height: 180, fontFamily: tf.fontFamily },
+      series: [32, 5, 4, 4],
+      labels: ['Active', 'Bench', 'On Leave', 'Resigned (Alloc)'],
+      colors: ['#1B7F79', '#F59E0B', '#8B5CF6', '#EF4444'],
+      dataLabels: { enabled: false },
+      plotOptions: { pie: { donut: { size: '68%', labels: { show: true, total: { show: true, label: 'Total', fontSize: '11px', fontWeight: 700 } } } } },
+      legend: { position: 'right', fontSize: '10px' }
     }).render();
 
     /* ── By Rank Vbar ── */
@@ -277,24 +293,6 @@
       legend: { show: false },
       yaxis: { show: false },
       grid: { yaxis: { lines: { show: false } } }
-    }).render();
-
-    /* ── Treemap: Headcount by Project ── */
-    new ApexCharts(document.querySelector('#chartTreemap'), {
-      chart: { type: 'treemap', height: 180, toolbar: { show: false }, fontFamily: tf.fontFamily },
-      series: [{
-        data: [
-          { x: 'Alpha CRM', y: 12 },
-          { x: 'Beta ERP', y: 9 },
-          { x: 'Gamma App', y: 7 },
-          { x: 'Delta Web', y: 5 },
-          { x: 'Epsilon DB', y: 4 }
-        ]
-      }],
-      colors: ['#1B7F79'],
-      dataLabels: { enabled: true, style: { fontSize: '11px' }, formatter: (v, { value }) => v + ' (' + value + ')' },
-      plotOptions: { treemap: { enableShades: true, shadeIntensity: 0.4 } },
-      legend: { show: false }
     }).render();
   </script>
 

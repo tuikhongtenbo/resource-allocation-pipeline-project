@@ -49,6 +49,16 @@
       <select class="fsel">
         <option>Role: All</option>
       </select>
+      <select class="fsel">
+        <option>Skill Category: All</option>
+      </select>
+      <div class="fbar-sep"></div>
+      <select class="fsel">
+        <option>Project Status: All</option>
+      </select>
+      <select class="fsel">
+        <option>Emp Status: All</option>
+      </select>
     </div>
 
     <!--
@@ -75,6 +85,11 @@
           <div class="kpi-lbl">Over-Allocated</div>
           <div class="kpi-val neg">5 <span class="kpi-unit">emp</span></div>
           <div class="kpi-sub dn">↑ 2 from last month</div>
+        </div>
+        <div class="kpi danger" style="flex:1;">
+          <div class="kpi-lbl">Alloc on Inactive Proj</div>
+          <div class="kpi-val neg">240 <span class="kpi-unit">hrs</span></div>
+          <div class="kpi-sub dn">Across 3 projects</div>
         </div>
       </div>
 
@@ -120,62 +135,13 @@
         <!-- Row 3: 2 Tables — Allocation by Employee (left) + Over-Allocated (right) -->
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
 
-          <!-- Left: Allocation by Employee -->
+          <!-- Left: High Requirement vs Low Proficiency (Scatter) -->
           <div class="card">
             <div class="card-hd">
-              <div class="card-title">Allocation by Employee</div>
-              <div class="card-hint">Hours per employee this period</div>
+              <div class="card-title">Project Skill Alignment</div>
+              <div class="card-hint">Avg Requirement vs Avg Proficiency</div>
             </div>
-            <div class="tbl-wrap">
-              <table class="tbl">
-                <thead>
-                  <tr>
-                    <th>Employee</th>
-                    <th>Department</th>
-                    <th class="c-ctr">Alloc Hrs</th>
-                    <th>Projects</th>
-                    <th class="c-ctr">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="bold">Nguyen Van A</td>
-                    <td>Development</td>
-                    <td class="c-ctr bold" style="color:var(--teal);">168h</td>
-                    <td><span class="ptag">Alpha</span> <span class="ptag">Beta</span></td>
-                    <td class="c-ctr"><span class="badge b-active">Active</span></td>
-                  </tr>
-                  <tr>
-                    <td class="bold">Tran Thi B</td>
-                    <td>Design</td>
-                    <td class="c-ctr bold" style="color:var(--teal);">152h</td>
-                    <td><span class="ptag">Gamma</span></td>
-                    <td class="c-ctr"><span class="badge b-active">Active</span></td>
-                  </tr>
-                  <tr>
-                    <td class="bold">Le Minh C</td>
-                    <td>QA</td>
-                    <td class="c-ctr bold" style="color:var(--amb);">144h</td>
-                    <td><span class="ptag">Alpha</span> <span class="ptag">Delta</span></td>
-                    <td class="c-ctr"><span class="badge b-active">Active</span></td>
-                  </tr>
-                  <tr>
-                    <td class="bold">Pham Van D</td>
-                    <td>Data</td>
-                    <td class="c-ctr bold">136h</td>
-                    <td><span class="ptag">Beta</span></td>
-                    <td class="c-ctr"><span class="badge b-bench">Bench</span></td>
-                  </tr>
-                  <tr>
-                    <td class="bold">Tran Thi E</td>
-                    <td>Development</td>
-                    <td class="c-ctr bold" style="color:var(--teal);">160h</td>
-                    <td><span class="ptag">Alpha</span> <span class="ptag">Epsilon</span></td>
-                    <td class="c-ctr"><span class="badge b-active">Active</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <div id="chartScatter" style="height:280px;"></div>
           </div>
 
           <!-- Right: Over-Allocated Employees — Conditional Format -->
@@ -299,6 +265,25 @@
       xaxis: { categories: ['Sr. Developer', 'Mid Developer', 'Proj Manager', 'Scrum Master', 'Sr. BA', 'Mid BA'] },
       legend: { position: 'top', horizontalAlign: 'left', fontSize: '10px' },
       tooltip: { shared: true, intersect: false }
+    }).render();
+
+    /* ── Project Skill Alignment (Scatter Plot) ── */
+    new ApexCharts(document.querySelector('#chartScatter'), {
+      chart: { type: 'scatter', height: 280, toolbar: { show: false }, fontFamily: tf.fontFamily, zoom: { enabled: false } },
+      series: [
+        { name: 'High Req, Low Prof (Risk)', data: [[4.5, 2.5], [4.2, 3.0]] },
+        { name: 'Balanced', data: [[3.5, 3.8], [4.0, 4.2], [3.0, 3.5]] },
+        { name: 'Low Req, High Prof', data: [[2.5, 4.0]] }
+      ],
+      colors: ['#EF4444', '#10B981', '#3B82F6'],
+      xaxis: { title: { text: 'Avg Requirement Level', style: { fontSize: '11px', color: '#64748B', fontWeight: 500 } }, min: 1, max: 5, tickAmount: 4 },
+      yaxis: { title: { text: 'Avg Proficiency Level', style: { fontSize: '11px', color: '#64748B', fontWeight: 500 } }, min: 1, max: 5, tickAmount: 4 },
+      markers: { size: 7, strokeWidth: 1, hover: { sizeOffset: 2 } },
+      legend: { position: 'top', fontSize: '10px' },
+      annotations: {
+        xaxis: [{ x: 3.5, borderColor: '#94A3B8', strokeDashArray: 4 }],
+        yaxis: [{ y: 3.5, borderColor: '#94A3B8', strokeDashArray: 4 }]
+      }
     }).render();
   </script>
 

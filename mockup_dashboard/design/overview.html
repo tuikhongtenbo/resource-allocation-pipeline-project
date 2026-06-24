@@ -35,13 +35,20 @@
 
     <!-- FILTER BAR -->
     <div class="fbar mb3">
-      <div class="fbar-lbl">Year:</div>
+      <div class="fbar-lbl">Filters:</div>
       <select class="fsel">
-        <option>2026</option>
-        <option>2025</option>
+        <option>Year: 2026</option>
+        <option>Year: 2025</option>
       </select>
       <select class="fsel">
         <option>Month: All</option>
+      </select>
+      <div class="fbar-sep"></div>
+      <select class="fsel">
+        <option>Department: All</option>
+      </select>
+      <select class="fsel">
+        <option>Project: All</option>
       </select>
       <div class="fbar-sep"></div>
       <select class="fsel">
@@ -91,8 +98,8 @@
       <!-- COL LEFT: Charts chính -->
       <div class="stack">
 
-        <!-- Row 1: Avg Allocation Hours (60%) | Alloc by Department (40%) -->
-        <div style="display:grid; grid-template-columns: 3fr 2fr; gap:14px;">
+        <!-- Row 1: Avg Allocation (40%) | Emp by Proj (30%) | Emp by Dept (30%) -->
+        <div style="display:grid; grid-template-columns: 2fr 1.5fr 1.5fr; gap:14px;">
           <div class="card">
             <div class="card-hd">
               <div class="card-title">Avg Allocation Hours by Month</div>
@@ -101,9 +108,15 @@
           </div>
           <div class="card">
             <div class="card-hd">
-              <div class="card-title">Total Allocation Hours by Department</div>
+              <div class="card-title">Total Employee by Project</div>
             </div>
-            <div id="chartAllocDept" style="height:220px;"></div>
+            <div id="chartEmpProj" style="height:220px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">Total Employee by Department</div>
+            </div>
+            <div id="chartEmpDept" style="height:220px;"></div>
           </div>
         </div>
 
@@ -160,17 +173,27 @@
       yaxis: { min: 0 }
     }).render();
 
-    /* ── Total Allocation by Department (Treemap) ── */
-    new ApexCharts(document.querySelector('#chartAllocDept'), {
+    /* ── Total Employee by Project (Horizontal Bar) ── */
+    new ApexCharts(document.querySelector('#chartEmpProj'), {
+      chart: { type: 'bar', height: 220, toolbar: { show: false }, fontFamily: tf.fontFamily },
+      series: [{ name: 'Employees', data: [12, 9, 7, 5, 4] }],
+      colors: ['#1B7F79', '#145F5A', '#A8D8D4', '#10B981', '#3B82F6'],
+      plotOptions: { bar: { horizontal: true, borderRadius: 3, distributed: true } },
+      xaxis: { categories: ['Alpha CRM', 'Beta ERP', 'Gamma App', 'Delta Web', 'Eps DB'] },
+      dataLabels: { enabled: true, textAnchor: 'start', style: { colors: ['#fff'], fontSize: '10px' } },
+      legend: { show: false }
+    }).render();
+
+    /* ── Total Employee by Department (Treemap) ── */
+    new ApexCharts(document.querySelector('#chartEmpDept'), {
       chart: { type: 'treemap', height: 220, toolbar: { show: false }, fontFamily: tf.fontFamily },
       series: [{
         data: [
-          { x: 'Engineering', y: 6500 },
-          { x: 'Data', y: 2400 },
-          { x: 'Analytics', y: 1400 },
-          { x: 'QA', y: 1500 },
-          { x: 'PMO', y: 1200 },
-          { x: 'Delivery', y: 1200 },
+          { x: 'Engineering', y: 15 },
+          { x: 'Data', y: 10 },
+          { x: 'Analytics', y: 8 },
+          { x: 'QA', y: 7 },
+          { x: 'PMO', y: 5 }
         ]
       }],
       colors: ['#1B7F79', '#145F5A', '#A8D8D4', '#10B981', '#3B82F6'],
