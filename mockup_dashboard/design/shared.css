@@ -39,7 +39,7 @@
   --sh3: 0 8px 24px rgba(0, 0, 0, .12);
   --r: 10px;
   --rs: 6px;
-  --hh: 52px;
+  --hh: 100px;
   /* header height */
   --nh: 44px;
   /* nav height */
@@ -79,29 +79,29 @@ body {
 }
 
 .h-logo {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
   background: rgba(255, 255, 255, .18);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: 32px;
   border: 1px solid rgba(255, 255, 255, .25);
 }
 
 .h-title {
-  font-size: 14px;
+  font-size: 28px;
   font-weight: 800;
   color: #fff;
-  letter-spacing: .3px;
+  letter-spacing: .5px;
 }
 
 .h-sub {
-  font-size: 10.5px;
+  font-size: 16px;
   color: var(--pl);
-  margin-top: 1px;
+  margin-top: 4px;
 }
 
 .h-right {
@@ -109,12 +109,12 @@ body {
 }
 
 .h-right .lbl {
-  font-size: 10px;
+  font-size: 14px;
   color: var(--pl);
 }
 
 .h-right .date {
-  font-size: 12px;
+  font-size: 20px;
   font-weight: 700;
   color: #fff;
 }

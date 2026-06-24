@@ -14,7 +14,7 @@
   <header class="header">
     <div class="h-left">
       <div>
-        <div class="h-title">PROJECT RESOURCE & SKILL ANALYTICS</div>
+        <div class="h-title">RESOURCE ALLOCATION ANALYTICS</div>
         <div class="h-sub">Enterprise Dashboard · Overview</div>
       </div>
     </div>
@@ -91,30 +91,35 @@
       <!-- COL LEFT: Charts chính -->
       <div class="stack">
 
-        <!-- Combo Chart: Allocation (Bar) + Utilization% (Line) by Month -->
-        <div class="card">
-          <div class="card-hd">
-            <div class="card-title">
-              Allocation Hours & Utilization Rate by Month
+        <!-- Row 1: Avg Allocation Hours (60%) | Alloc by Department (40%) -->
+        <div style="display:grid; grid-template-columns: 3fr 2fr; gap:14px;">
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">Avg Allocation Hours by Month</div>
             </div>
-            <div class="card-hint">Bar = Hours · Line = Util%</div>
+            <div id="chartAvgAlloc" style="height:220px;"></div>
           </div>
-          <div id="chartCombo" style="height:260px;"></div>
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">Total Allocation Hours by Department</div>
+            </div>
+            <div id="chartAllocDept" style="height:220px;"></div>
+          </div>
         </div>
 
-        <!-- Bottom row: Hbar Top Projects + Hbar Proficiency -->
+        <!-- Row 2: Top 5 Projects | Top 5 Skills Required -->
         <div class="g2">
           <div class="card">
             <div class="card-hd">
               <div class="card-title">Top 5 Projects by Hours</div>
             </div>
-            <div id="chartTopProj" style="height:190px;"></div>
+            <div id="chartTopProj" style="height:200px;"></div>
           </div>
           <div class="card">
             <div class="card-hd">
-              <div class="card-title">Avg Proficiency vs Required</div>
+              <div class="card-title">Top 5 Skills Required</div>
             </div>
-            <div id="chartProfic" style="height:190px;"></div>
+            <div id="chartSkillsReq" style="height:200px;"></div>
           </div>
         </div>
 
@@ -143,46 +148,55 @@
   <script>
     const tf = { fontFamily: 'Inter, sans-serif' };
 
-    /* ── Area Chart (Replaces old Combo Chart) ── */
-    new ApexCharts(document.querySelector('#chartCombo'), {
-      chart: { type: 'area', height: 260, toolbar: { show: false }, fontFamily: tf.fontFamily },
-      series: [
-        { name: 'Allocation Hours', data: [1200, 1350, 1500, 1700, 1580, 1900] },
-        { name: 'Utilization Hrs', data: [1000, 1100, 1300, 1500, 1400, 1700] }
-      ],
-      colors: ['#1B7F79', '#F59E0B'],
+    /* ── Avg Allocation Hours by Month (Area) ── */
+    new ApexCharts(document.querySelector('#chartAvgAlloc'), {
+      chart: { type: 'area', height: 220, toolbar: { show: false }, fontFamily: tf.fontFamily },
+      series: [{ name: 'Avg Hours', data: [5.2, 5.8, 6.1, 6.5, 6.2, 6.8] }],
+      colors: ['#10B981'],
       stroke: { width: 2, curve: 'smooth' },
       fill: { type: 'gradient', gradient: { opacityFrom: 0.65, opacityTo: 0.1 } },
       dataLabels: { enabled: false },
-      markers: { size: [0, 4] },
       xaxis: { categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] },
-      legend: { position: 'top', horizontalAlign: 'left' },
-      tooltip: { shared: true, intersect: false }
+      yaxis: { min: 0 }
     }).render();
 
-    /* ── Top 5 Projects ── */
+    /* ── Total Allocation by Department (Treemap) ── */
+    new ApexCharts(document.querySelector('#chartAllocDept'), {
+      chart: { type: 'treemap', height: 220, toolbar: { show: false }, fontFamily: tf.fontFamily },
+      series: [{
+        data: [
+          { x: 'Engineering', y: 6500 },
+          { x: 'Data', y: 2400 },
+          { x: 'Analytics', y: 1400 },
+          { x: 'QA', y: 1500 },
+          { x: 'PMO', y: 1200 },
+          { x: 'Delivery', y: 1200 },
+        ]
+      }],
+      colors: ['#1B7F79', '#145F5A', '#A8D8D4', '#10B981', '#3B82F6'],
+      plotOptions: { treemap: { distributed: true, enableShades: false } }
+    }).render();
+
+    /* ── Top 5 Projects by Hours (Horizontal Bar) ── */
     new ApexCharts(document.querySelector('#chartTopProj'), {
-      chart: { type: 'bar', height: 190, toolbar: { show: false }, fontFamily: tf.fontFamily },
+      chart: { type: 'bar', height: 200, toolbar: { show: false }, fontFamily: tf.fontFamily },
       series: [{ name: 'Hours', data: [3420, 2150, 1840, 1200, 980] }],
-      plotOptions: { bar: { horizontal: true, borderRadius: 4, distributed: true } },
       colors: ['#1B7F79', '#1B7F79', '#145F5A', '#A8D8D4', '#10B981'],
-      dataLabels: { enabled: true, textAnchor: 'start', style: { colors: ['#fff'], fontSize: '10px' }, formatter: v => v.toLocaleString() },
+      plotOptions: { bar: { horizontal: true, borderRadius: 3, distributed: true } },
       xaxis: { categories: ['Alpha CRM', 'Beta ERP', 'Gamma App', 'Delta Web', 'Eps DB'] },
+      dataLabels: { enabled: true, textAnchor: 'start', style: { colors: ['#fff'], fontSize: '10px' }, formatter: v => v.toLocaleString() },
       legend: { show: false }
     }).render();
 
-    /* ── Proficiency vs Required (Grouped Bar) ── */
-    new ApexCharts(document.querySelector('#chartProfic'), {
-      chart: { type: 'bar', height: 190, toolbar: { show: false }, fontFamily: tf.fontFamily },
-      series: [
-        { name: 'Proficiency', data: [4.2, 3.8, 3.5, 2.8, 4.0] },
-        { name: 'Required', data: [4.0, 4.0, 3.0, 3.5, 3.5] }
-      ],
-      plotOptions: { bar: { horizontal: false, columnWidth: '60%', borderRadius: 3 } },
-      colors: ['#1B7F79', '#F59E0B'],
-      dataLabels: { enabled: false },
-      xaxis: { categories: ['Python', 'SQL', 'React', 'AWS', 'Agile'] },
-      legend: { position: 'top', horizontalAlign: 'left', fontSize: '10px' }
+    /* ── Top 5 Skills Required (Horizontal Bar) ── */
+    new ApexCharts(document.querySelector('#chartSkillsReq'), {
+      chart: { type: 'bar', height: 200, toolbar: { show: false }, fontFamily: tf.fontFamily },
+      series: [{ name: 'Required Count', data: [80, 65, 55, 40, 30] }],
+      colors: ['#047857', '#059669', '#10B981', '#34D399', '#6EE7B7'],
+      plotOptions: { bar: { horizontal: true, borderRadius: 3, distributed: true } },
+      xaxis: { categories: ['Python', 'SQL', 'AWS', 'React', 'Agile'] },
+      dataLabels: { enabled: true, textAnchor: 'start', style: { colors: ['#fff'], fontSize: '10px' } },
+      legend: { show: false }
     }).render();
 
     /* ── Employee Donut ── */
