@@ -116,12 +116,7 @@
           </div>
         </div>
 
-        <!-- Skill Category Donut (nhỏ) -->
-        <div class="card" style="padding:10px 8px;">
-          <div class="card-title" style="font-size:10px; margin-bottom:6px; justify-content:center;">Skill Distribution
-          </div>
-          <div id="chartSkillCat" style="height:140px;"></div>
-        </div>
+
       </div>
 
       <!-- RIGHT MAIN -->
@@ -189,17 +184,6 @@
 
   <script>
     const tf = { fontFamily: 'Inter, sans-serif' };
-
-    /* ── Skill Category Donut ── */
-    new ApexCharts(document.querySelector('#chartSkillCat'), {
-      chart: { type: 'donut', height: 140, fontFamily: tf.fontFamily },
-      series: [12, 8, 6, 4],
-      labels: ['Technical', 'Management', 'Analysis', 'Tools'],
-      colors: ['#1B7F79', '#3B82F6', '#F59E0B', '#8B5CF6'],
-      dataLabels: { enabled: false },
-      plotOptions: { pie: { donut: { size: '68%' } } },
-      legend: { position: 'bottom', fontSize: '9px' }
-    }).render();
 
     /* ── Proficiency vs Required: Combo Bar + Line ── */
     new ApexCharts(document.querySelector('#chartProjCombo'), {
