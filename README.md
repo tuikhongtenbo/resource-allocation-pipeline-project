@@ -666,9 +666,4 @@ resource-allocation-pipeline-project/
 
 ## Author
 
-**Thang Pham Quoc** — ThangPQ23
-*August 2026*
-
----
-
-*Built with Microsoft Fabric · Power BI · Python · SQL*
+**Thang Pham Quoc** — *August 2026*
