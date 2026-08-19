@@ -1,0 +1,221 @@
+﻿employee_code,full_name,department_raw,rank_raw,home_team_code,hire_date,end_date,employment_status_raw
+E0001,Đỗ Bình Hùng,Design,Senior,T00402,2021-07-28 00:00:00,,Active
+E0002,Trần Linh Long,Engineering,Manager,T01303,2022-08-20 00:00:00,,active
+E0003,Đặng Yến Hà,Data,Fresher,T00802,18/07/2021,,ACTIVE
+E0004,Lê Lan My,engineering,Manager,T00300,2021-12-28 00:00:00,,Active
+E0005,Đỗ Long Thảo,Product,Intern,T01002,14/06/2024,,Leave
+E0006,Trần Khánh Chi,Engineering,Intern,T02401,2023-03-31 00:00:00,,active
+E0007,Hoàng Dũng Uyên,BI & Data,Junior,T01801,17/04/2023,,Bench
+E0008,Đỗ Nhung Sơn,Quality Assurance,Fresher,T02403,2023-07-07 00:00:00,23/07/2024,Resigned
+E0009,Nguyễn Phong Chi,Analytics,Mid-Level,T01200,2022-03-12 00:00:00,,ACTIVE
+E0010,Hoàng Thảo Hà,engineering,Intern,T01402,2023-06-21 00:00:00,,active
+E0011,Lê Sơn Nhung,Engineering,Mid-Level,T00302,2024-05-17 00:00:00,,active
+E0012,Lê Ngọc Tú,engineering,Senior,T00201,2022-08-28 00:00:00,,On Leave
+E0013,Đỗ Việt Linh,Analytics,Senior,T01303,2023-02-08 00:00:00,26/06/2024,Resigned
+E0014,Đỗ Giang Hùng,BI & Data,Junior,T00301,2021-05-12 00:00:00,,On Leave
+E0015,Lê Quân Hải,engineering,Mid-Level,T01901,2023-02-10 00:00:00,,Active
+E0016,Lê Hà Hà,Engineering,Lead,T01703,2023-06-02 00:00:00,,On Leave
+E0017,Lê Tú Trang,Engineering,Intern,T01400,15/05/2022,,Bench
+E0018,Đỗ Tú Hải,PMO,Mid-Level,T00401,2022-09-15 00:00:00,,ACTIVE
+E0019,Nguyễn Thảo Thảo,Analytics,Fresher,T01101,2020-06-16 00:00:00,,Active
+E0020,Đỗ Nhung Chi,Engineering,Senior,T02003,2024-03-30 00:00:00,,ACTIVE
+E0021,Phan Sơn Chi,Engineering,Fresher,T01002,2022-01-11 00:00:00,,Active
+E0022,Vũ Yến Nhi,QA,Fresher,T00602,2023-10-12 00:00:00,,active
+E0023,Đặng Hùng Tú,PMO,Senior,T01903,2022-03-19 00:00:00,,active
+E0024,Phạm Chi An,Engineering,Fresher,T00504,14/07/2021,,active
+E0025,Vũ Vân Vân,Engineering,Senior,T01604,13/10/2020,,Active
+E0026,Bùi Việt Giang,Product,Middle,T00202,2023-07-12 00:00:00,,Bench
+E0027,Đặng Bình Tú,Design,Middle,T00302,2022-02-05 00:00:00,,On Leave
+E0028,Đỗ Khánh Hùng,engineering,Mid-Level,T00301,13/03/2020,,On Leave
+E0029,Nguyễn Chi Phúc,Product,Manager,T01604,2022-05-16 00:00:00,,active
+E0030,Phạm Bình Linh,Quality Assurance,Junior,T00801,2024-03-12 00:00:00,,active
+E0031,Phạm Lan Hùng,Product,Fresher,T00600,20/06/2021,,active
+E0032,Vũ Ngọc Trang,Engineering,Middle,T01301,2021-05-15 00:00:00,30/12/2022,Resigned
+E0033,Trần Chi Nhi,engineering,Lead,T01301,2022-08-04 00:00:00,,active
+E0034,Đặng Phong Nhi,Quality Assurance,Manager,T00501,21/08/2023,,active
+E0035,Hoàng Việt Dũng,Engineering,Junior,T01104,31/01/2022,,Active
+E0036,Phan Phong Hùng,Engineering,Intern,T02001,2023-12-09 00:00:00,,active
+E0037,Phan Phong Nam,Engineering,Fresher,T00602,2023-12-28 00:00:00,,Leave
+E0038,Nguyễn Yến Hà,Data,Junior,T01602,30/05/2020,,Bench
+E0039,Hoàng Nam Linh,Quality Assurance,Middle,T01401,17/06/2023,,Active
+E0040,Hoàng Nam Quân,,Intern,T02202,2021-07-04 00:00:00,,active
+E0041,Đỗ Phúc Dũng,Analytics,Mid-Level,T01902,22/11/2020,,ACTIVE
+E0042,Đỗ Tú Thảo,engineering,Senior,T00402,29/06/2024,,Active
+E0043,Bùi Phong Yến,Analytics,Intern,T02402,2023-09-16 00:00:00,2024-05-02 00:00:00,Resigned
+E0044,Lê Phong Nam,Engineering,Senior,T01604,2020-06-11 00:00:00,,active
+E0045,Đặng Vân Khánh,engineering,Junior,T00803,2021-03-06 00:00:00,,active
+E0046,Phạm Việt Lan,PMO,Manager,T00900,2021-06-27 00:00:00,,Active
+E0047,Bùi Minh Nhung,Data,Manager,T01102,2020-10-28 00:00:00,,Bench
+E0048,Phạm My Uyên,Engineering,Junior,T01300,2024-01-14 00:00:00,,Bench
+E0049,Hoàng Phong Linh,QA,Junior,T01802,2020-10-07 00:00:00,,active
+E0050,Vũ Linh Quân,Data,Mid-Level,T00400,2020-07-17 00:00:00,,Active
+E0051,Nguyễn Uyên Yến,QA,Middle,T00504,2021-05-16 00:00:00,,ACTIVE
+E0052,Hoàng Dũng Hùng,engineering,Middle,T01100,2024-04-26 00:00:00,,Active
+E0053,Bùi Phong Vân,Design,Manager,T01401,2022-10-04 00:00:00,,Active
+E0054,Hoàng Hải Uyên,Engineering,Manager,T00700,2023-08-09 00:00:00,,ACTIVE
+E0055,Trần My Tú,Engineering,Intern,T01602,2024-04-20 00:00:00,,active
+E0056,Bùi Yến Việt,BI & Data,Intern,T02100,2021-03-09 00:00:00,,active
+E0057,Bùi Nhung Hải,engineering,Mid-Level,T01601,28/06/2021,,ACTIVE
+E0058,Nguyễn Yến Khánh,Engineering,Fresher,T00901,2023-05-12 00:00:00,,Active
+E0059,Vũ Giang Thảo,Analytics,Junior,T02403,18/12/2023,,Active
+E0060,Hoàng Uyên Chi,Analytics,Fresher,T02201,2022-09-02 00:00:00,,Active
+E0061,Bùi Quân Nam,Data,Middle,T02301,19/04/2023,,active
+E0062,Đỗ Quân Hùng,Engineering,Senior,T02101,2021-02-09 00:00:00,,active
+E0063,Đỗ Phúc Vân,Design,Junior,T00802,31/03/2021,,Active
+E0064,Hoàng Nga Long,BI & Data,Lead,T00701,2022-02-08 00:00:00,,active
+E0065,Trần Việt Trang,Engineering,Mid-Level,T01702,2020-08-20 00:00:00,2021-06-26 00:00:00,Resigned
+E0066,Nguyễn Việt Vân,BI & Data,Senior,T00501,2022-07-15 00:00:00,,Active
+E0067,Đỗ My Long,engineering,Middle,T00303,2021-07-04 00:00:00,,ACTIVE
+E0068,Lê Việt Lan,Engineering,Middle,T00801,2020-03-24 00:00:00,,active
+E0069,Vũ Nga Uyên,Engineering,Fresher,T01104,2020-01-15 00:00:00,,active
+E0070,Lê Linh Linh,Engineering,Lead,T00302,2021-03-17 00:00:00,,Active
+E0071,Đặng Hải Sơn,Design,Intern,T00100,2020-08-12 00:00:00,2021-09-16 00:00:00,Resigned
+E0072,Trần Nam Nam,PMO,Manager,T00101,2024-07-05 00:00:00,,Active
+E0073,Đặng Quân An,Engineering,Middle,T00401,2020-09-08 00:00:00,,ACTIVE
+E0074,Lê Thảo An,Engineering,Mid-Level,T01801,2024-07-22 00:00:00,,Bench
+E0075,Nguyễn Việt Vân,BI & Data,Mid-Level,T02003,2020-05-12 00:00:00,,active
+E0076,Nguyễn Phong Phong,Quality Assurance,Middle,T01400,2022-03-05 00:00:00,,ACTIVE
+E0077,Bùi Uyên Uyên,Engineering,Senior,T00504,2023-02-11 00:00:00,,Active
+E0078,Phạm Trang Hà,engineering,Senior,T00501,2021-01-22 00:00:00,,active
+E0079,Đặng Tú Nhung,engineering,Senior,T01703,2020-09-18 00:00:00,,Active
+E0080,Hoàng Thảo Giang,BI & Data,Intern,T00502,2020-12-02 00:00:00,,Active
+E0081,Vũ Quân Giang,Engineering,Middle,T00800,19/01/2023,,ACTIVE
+E0082,Nguyễn Nhi Phong,Engineering,Senior,T01602,2020-10-21 00:00:00,2021-08-09 00:00:00,Resigned
+E0083,Trần Linh Nga,Data,Fresher,T01000,2020-12-09 00:00:00,2021-05-14 00:00:00,Resigned
+E0084,Nguyễn An Ngọc,Engineering,Junior,T01800,2022-05-09 00:00:00,,Active
+E0085,Đỗ Chi Nhung,Quality Assurance,Intern,T01001,19/05/2022,,active
+E0086,Bùi Bình Nga,engineering,Manager,T02301,2021-01-03 00:00:00,,Active
+E0087,Đặng Uyên Nhung,engineering,Junior,T01602,2023-03-22 00:00:00,,Active
+E0088,Trần Nga Hải,PMO,Fresher,T00701,2022-03-01 00:00:00,,active
+E0089,Trần Nhi Minh,Engineering,Senior,T01801,2023-04-19 00:00:00,,ACTIVE
+E0090,Đỗ Lan Quân,PMO,Fresher,T01401,2020-07-11 00:00:00,,ACTIVE
+E0091,Phạm Sơn Hùng,,Lead,T01604,2023-05-29 00:00:00,,Bench
+E0092,Đặng Yến Phong,Engineering,Senior,T00900,31/12/2023,,On Leave
+E0093,Đặng Yến Nam,PMO,Lead,T00704,2021-03-16 00:00:00,,On Leave
+E0094,Nguyễn Vân Nga,engineering,Middle,T02102,19/10/2020,,Active
+E0095,Vũ Hùng Sơn,PMO,Fresher,T01103,2020-06-12 00:00:00,,active
+E0096,Phạm Thảo Hải,Engineering,Fresher,T01003,2021-08-14 00:00:00,,Bench
+E0097,Phạm Nhung Nam,engineering,Lead,T00702,22/08/2022,,active
+E0098,Vũ Hùng Hải,Engineering,Manager,T02002,2021-06-18 00:00:00,,active
+E0099,Hoàng Giang Hải,Data,Manager,T01603,19/08/2024,,active
+E0100,Đặng Bình Hà,engineering,Senior,T02403,2020-09-04 00:00:00,,ACTIVE
+E0101,Vũ My Uyên,Data,Middle,T01701,27/08/2024,,active
+E0102,Lê Uyên Long,Product,Fresher,T01801,2021-08-05 00:00:00,,Active
+E0103,Đặng Hải Nam,engineering,Fresher,T00100,2023-11-08 00:00:00,,Active
+E0104,Đỗ Hùng Chi,engineering,Manager,T01002,17/04/2024,,ACTIVE
+E0105,Vũ Dũng Ngọc,Design,Manager,T02403,2023-06-12 00:00:00,,active
+E0106,Hoàng Nga Uyên,Data,Mid-Level,T00202,2020-06-04 00:00:00,,active
+E0107,Bùi An Minh,BI & Data,Lead,T02204,13/02/2021,,Active
+E0108,Trần Bình Việt,Engineering,Intern,T01800,23/02/2021,,Active
+E0109,Lê Hùng Nhung,Quality Assurance,Mid-Level,T02404,2022-05-03 00:00:00,,ACTIVE
+E0110,Vũ Dũng Tú,Product,Intern,T01402,28/11/2023,,ACTIVE
+E0111,Bùi Sơn Nam,Design,Middle,T02401,2021-03-08 00:00:00,,Bench
+E0112,Vũ My Quân,Analytics,Fresher,T01900,2023-09-12 00:00:00,2025-12-01 00:00:00,Resigned
+E0113,Trần Phúc Nhi,PMO,Junior,T01400,2023-02-19 00:00:00,,active
+E0114,Đỗ Dũng Giang,Engineering,Middle,T02001,15/05/2022,,ACTIVE
+E0115,Bùi Vân Vân,PMO,Middle,T00300,2020-01-09 00:00:00,,ACTIVE
+E0116,Vũ Khánh Yến,BI & Data,Junior,T01701,2024-01-24 00:00:00,,On Leave
+E0117,Nguyễn Hà Sơn,engineering,Middle,T02300,2021-05-30 00:00:00,,active
+E0118,Lê Hà Phong,Data,Mid-Level,T02003,2020-10-15 00:00:00,,active
+E0119,Lê Lan Bình,Product,Intern,T00303,2024-02-23 00:00:00,,ACTIVE
+E0120,Bùi Bình Yến,Quality Assurance,Lead,T02402,2022-10-05 00:00:00,,active
+E0121,Hoàng Bình Nam,Product,Mid-Level,T01901,2023-11-13 00:00:00,,active
+E0122,Trần Ngọc Hà,PMO,Fresher,T00704,24/08/2021,,active
+E0123,Bùi Dũng Hà,Engineering,Senior,T01401,2021-05-17 00:00:00,,Active
+E0124,Nguyễn Giang Uyên,Design,Lead,T01102,2023-07-21 00:00:00,,ACTIVE
+E0125,Vũ Linh Bình,engineering,Mid-Level,T02001,2021-03-22 00:00:00,,Active
+E0126,Đặng Ngọc Việt,Engineering,Middle,T01800,2022-08-13 00:00:00,2023-03-04 00:00:00,Resigned
+E0127,Vũ Thảo Thảo,Analytics,Lead,T01501,2024-07-04 00:00:00,,On Leave
+E0128,Phan An Nga,QA,Manager,T01903,2021-08-16 00:00:00,,ACTIVE
+E0129,Đặng Vân An,Engineering,Lead,T01103,2023-08-10 00:00:00,2024-08-19 00:00:00,Resigned
+E0130,Đỗ Phong An,Engineering,Manager,T00800,21/02/2024,,ACTIVE
+E0131,Vũ Dũng Giang,engineering,Senior,T01301,2024-07-15 00:00:00,,ACTIVE
+E0132,Phan Thảo Linh,,Lead,T00702,2022-05-21 00:00:00,,active
+E0133,Nguyễn Tú Khánh,Design,Fresher,T01900,26/09/2020,,Active
+E0134,Đặng Vân Lan,Engineering,Senior,T01200,15/07/2022,,Bench
+E0135,Đỗ Ngọc Nhi,Engineering,Lead,T02301,22/04/2023,,Active
+E0136,Trần Quân My,PMO,Lead,T01802,2022-10-02 00:00:00,2024-02-15 00:00:00,Resigned
+E0137,Trần Khánh Uyên,BI & Data,Manager,T01600,2023-02-03 00:00:00,2024-04-01 00:00:00,Resigned
+E0138,Bùi Sơn Uyên,engineering,Fresher,T01102,2023-07-11 00:00:00,,Active
+E0139,Trần Khánh Khánh,Quality Assurance,Lead,T01702,2022-10-04 00:00:00,2023-06-20 00:00:00,Resigned
+E0140,Phạm Nhung Giang,,Senior,T02402,2020-12-21 00:00:00,2022-03-07 00:00:00,Resigned
+E0141,Hoàng Thảo My,BI & Data,Mid-Level,T00403,2021-02-14 00:00:00,,Bench
+E0142,Vũ Bình Nga,PMO,Intern,T01102,2020-04-29 00:00:00,,active
+E0143,Phan Ngọc Minh,engineering,Intern,T00901,29/12/2021,,Active
+E0144,Vũ Long Thảo,Engineering,Intern,T01903,2020-12-21 00:00:00,,active
+E0145,Đặng Ngọc Lan,Engineering,Middle,T00703,20/12/2022,,active
+E0146,Phạm Việt Nga,engineering,Lead,T01900,2024-06-01 00:00:00,,ACTIVE
+E0147,Hoàng Dũng Nam,QA,Mid-Level,T00302,2024-03-28 00:00:00,,active
+E0148,Trần Lan Trang,Design,Fresher,T00804,2020-07-06 00:00:00,,On Leave
+E0149,Trần Linh Linh,Engineering,Mid-Level,T01800,2020-12-10 00:00:00,,active
+E0150,Bùi My Quân,Product,Senior,T00901,2021-11-23 00:00:00,,Bench
+E0151,Trần Việt Quân,BI & Data,Fresher,T01201,2020-10-01 00:00:00,,Active
+E0152,Lê Tú Phúc,Product,Senior,T01102,2023-05-08 00:00:00,,ACTIVE
+E0153,Bùi Việt Lan,PMO,Middle,T02200,2022-01-13 00:00:00,,Active
+E0154,Phạm Nhi Phong,engineering,Lead,T00503,20/09/2023,,active
+E0155,Đặng Nam Giang,Data,Senior,T01101,2022-04-10 00:00:00,,Active
+E0156,Vũ Ngọc Vân,engineering,Lead,T00703,21/09/2021,,ACTIVE
+E0157,Nguyễn Linh Dũng,Engineering,Junior,T02402,2023-11-19 00:00:00,,Active
+E0158,Vũ Chi Linh,,Junior,T00700,2021-01-02 00:00:00,,ACTIVE
+E0159,Hoàng Sơn Hải,PMO,Manager,T02203,2023-11-20 00:00:00,,Leave
+E0160,Phan Vân Long,engineering,Senior,T00704,2023-12-19 00:00:00,,active
+E0161,Vũ Khánh Ngọc,BI & Data,Intern,T01501,2023-06-28 00:00:00,,ACTIVE
+E0162,Lê Tú Lan,PMO,Fresher,T01602,2024-05-07 00:00:00,,active
+E0163,Lê Dũng My,BI & Data,Mid-Level,T00801,2023-09-15 00:00:00,,ACTIVE
+E0164,Đỗ Phong Quân,QA,Junior,T00100,29/12/2020,,ACTIVE
+E0165,Lê Hà Nhung,engineering,Junior,T01501,2023-07-16 00:00:00,,active
+E0166,Phạm Tú Linh,Data,Junior,T00100,2021-08-03 00:00:00,,ACTIVE
+E0167,Trần Uyên Thảo,Engineering,Manager,T00200,2021-01-27 00:00:00,2022-05-23 00:00:00,Resigned
+E0168,Nguyễn Long Trang,Engineering,Manager,T01600,2021-02-08 00:00:00,,ACTIVE
+E0169,Phạm Thảo Nhung,PMO,Intern,T00403,2020-06-12 00:00:00,,Bench
+E0170,Hoàng Yến Sơn,engineering,Mid-Level,T01104,29/03/2023,,ACTIVE
+E0171,Vũ Hùng Ngọc,,Middle,T01003,2021-11-07 00:00:00,2022-11-28 00:00:00,Resigned
+E0172,Phan Lan Thảo,Product,Junior,T01301,2022-04-10 00:00:00,,Active
+E0173,Bùi Minh Trang,engineering,Manager,T00202,2021-01-09 00:00:00,,On Leave
+E0174,Bùi Ngọc Dũng,Engineering,Middle,T01900,16/07/2021,,On Leave
+E0175,Bùi Bình Hà,Product,Lead,T02403,2021-04-24 00:00:00,,Bench
+E0176,Phạm Yến Phúc,Engineering,Senior,T00702,19/03/2020,,active
+E0177,Bùi Nhi Phúc,Engineering,Manager,T01300,2022-10-29 00:00:00,,Active
+E0178,Đặng Hùng Hà,Analytics,Senior,T01300,2020-12-27 00:00:00,,active
+E0179,Hoàng Minh Nhung,engineering,Middle,T00803,2022-10-29 00:00:00,,Bench
+E0180,Vũ Hải Yến,BI & Data,Junior,T00901,2021-03-05 00:00:00,,Active
+E0181,Trần Nam Nga,,Junior,T00602,2023-02-05 00:00:00,,Bench
+E0182,Phan Chi My,Product,Mid-Level,T01201,2024-07-30 00:00:00,,active
+E0183,Phạm Nga Tú,Analytics,Middle,T01501,20/04/2023,,active
+E0184,Phan Bình Phúc,engineering,Senior,T01000,2024-03-11 00:00:00,,active
+E0185,Phạm Khánh Hà,QA,Lead,T01302,16/04/2024,,ACTIVE
+E0186,Phan My Phúc,Quality Assurance,Mid-Level,T00403,2022-07-19 00:00:00,,active
+E0187,Lê Nga Trang,engineering,Lead,T00700,26/10/2021,,active
+E0188,Đỗ Linh Nga,Engineering,Fresher,T00201,2023-02-11 00:00:00,,Bench
+E0189,Phan Minh Minh,Quality Assurance,Intern,T00401,2024-07-05 00:00:00,,active
+E0190,Phan Thảo Khánh,PMO,Fresher,T00601,2021-07-11 00:00:00,,On Leave
+E0191,Đặng Hà Giang,BI & Data,Junior,T01901,2022-08-10 00:00:00,2024-02-19 00:00:00,Resigned
+E0192,Phạm Phúc Lan,PMO,Senior,T00502,2020-11-10 00:00:00,,Bench
+E0193,Đặng Hải Phúc,Analytics,Intern,T00403,2023-12-24 00:00:00,,ACTIVE
+E0194,Nguyễn Bình My,engineering,Mid-Level,T00602,2023-07-06 00:00:00,,ACTIVE
+E0195,Vũ Nhi Nga,Product,Senior,T02201,2020-02-19 00:00:00,,ACTIVE
+E0196,Hoàng Hà Chi,Quality Assurance,Intern,T01603,2024-06-30 00:00:00,,ACTIVE
+E0197,Phạm Khánh My,Analytics,Intern,T00802,2024-03-30 00:00:00,,ACTIVE
+E0198,Phan Uyên Phúc,Analytics,Middle,T00804,17/12/2021,,Bench
+E0199,Phan Nga Phong,Quality Assurance,Lead,T00303,2021-03-29 00:00:00,,active
+E0200,Đặng Nhi Phúc,Product,Middle,T00600,2022-04-10 00:00:00,,active
+E0201,Phan Nga An,engineering,Mid-Level,T00500,2021-07-09 00:00:00,,active
+E0202,Phạm Trang Bình,engineering,Lead,T02001,2021-06-01 00:00:00,,ACTIVE
+E0203,Nguyễn Nga Bình,Engineering,Lead,T00501,2023-08-07 00:00:00,,Active
+E0204,Phan Hải Nhi,Analytics,Intern,T00902,2021-05-26 00:00:00,,Active
+E0205,Hoàng Giang Uyên,engineering,Fresher,T01501,2022-05-05 00:00:00,,active
+E0206,Nguyễn My Phong,Engineering,Lead,T02100,17/06/2023,,Active
+E0207,Phan Hải Linh,Design,Fresher,T01702,2020-08-03 00:00:00,,Bench
+E0208,Phan Minh Chi,engineering,Intern,T00602,2023-10-22 00:00:00,,ACTIVE
+E0209,Đỗ Long Tú,Quality Assurance,Junior,T01402,2023-05-09 00:00:00,,Bench
+E0210,Phạm My My,Product,Senior,T00702,2022-11-03 00:00:00,,Active
+E0211,Đặng Thảo Dũng,Product,Manager,T02003,2020-08-18 00:00:00,,Leave
+E0212,Nguyễn Uyên Quân,PMO,Manager,T01604,2024-03-06 00:00:00,,ACTIVE
+E0213,Phạm My Chi,engineering,Fresher,T02202,2022-12-11 00:00:00,,Leave
+E0214,Bùi Trang Long,engineering,Intern,T01903,2022-06-26 00:00:00,,active
+E0215,Phạm Uyên Sơn,Product,Middle,T00502,2021-01-05 00:00:00,2021-12-12 00:00:00,Resigned
+E0216,Trần Dũng Giang,Engineering,Junior,T01002,2021-11-08 00:00:00,,Active
+E0217,Nguyễn Long Thảo,engineering,Mid-Level,T00200,18/06/2022,,Leave
+E0218,Hoàng Khánh An,Quality Assurance,Intern,T00600,2024-01-02 00:00:00,,Active
+E0219,Nguyễn Lan Long,Analytics,Fresher,T01003,2022-07-08 00:00:00,2023-05-08 00:00:00,Resigned
+E0220,Đỗ Nga Tú,Engineering,Middle,T01301,2022-05-21 00:00:00,,ACTIVE

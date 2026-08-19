@@ -1,0 +1,31 @@
+﻿skill_code,skill_name,category,skill_alias_group
+S001,Python,Programming,python
+S002,SQL,Data,sql
+S003,Power BI,BI,power_bi
+S004,MS Excel,BI,excel
+S005,Java,Programming,java
+S006,C# .NET,Programming,dotnet
+S007,React.js,Programming,react
+S008,NodeJS,Programming,nodejs
+S009,ETL,Data,etl
+S010,Data Modeling,Data,data_modeling
+S011,Manual Testing,Testing,testing
+S012,Postman,Testing,api_testing
+S013,Docker,Cloud,docker
+S014,Microsoft Azure,Cloud,azure
+S015,AWS,Cloud,aws
+S016,Communication,Soft Skill,communication
+S017,Agile,Management,agile
+S018,Requirements Analysis,Management,requirement_gathering
+S019,Pandas,Data,pandas
+S020,PySpark,Data,pyspark
+S021,Machine Learning,Data,ml
+S022,DAX,BI,dax
+S023,Tableau,BI,tableau
+S024,Git,Engineering,git
+S025,Linux,Engineering,linux
+S026,Airflow,Data,airflow
+S027,DBT,Data,dbt
+S028,Spark,Data,spark
+S029,Figma,Design,figma
+S030,Atlassian Jira,Management,jira

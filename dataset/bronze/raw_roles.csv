@@ -1,0 +1,13 @@
+﻿role_code,role_name_raw,category_raw
+R001,Backend Developer,Engineering
+R002,Frontend Developer,Engineering
+R003,Fullstack Developer,Engineering
+R004,Data Analyst,Data
+R005,DE,Data
+R006,QA Engineer,Quality
+R007,Business Analyst,Product
+R008,PM,Delivery
+R009,DevOps Engineer,Engineering
+R010,UI/UX Designer,Design
+R011,Scrum Master,Delivery
+R012,Solution Architect,Engineering

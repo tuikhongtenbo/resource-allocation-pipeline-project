@@ -1,0 +1,320 @@
+﻿source_row_index,project_code,role_code,min_required_level,skill_code,skill_name_std,is_valid_required_level
+0,P001,R007,4,S018,Requirements Analysis,True
+0,P001,R007,4,S016,Communication,True
+0,P001,R007,4,S030,Atlassian Jira,True
+0,P001,R007,4,S017,Agile,True
+1,P001,R002,4,S029,Figma,True
+1,P001,R002,4,S008,NodeJS,True
+1,P001,R002,4,S007,React.js,True
+2,P001,R008,2,S017,Agile,True
+2,P001,R008,2,S030,Atlassian Jira,True
+2,P001,R008,2,S004,MS Excel,True
+3,P001,R004,3,S018,Requirements Analysis,True
+3,P001,R004,3,S022,DAX,True
+3,P001,R004,3,S002,SQL,True
+4,P002,R008,3,S017,Agile,True
+4,P002,R008,3,S030,Atlassian Jira,True
+4,P002,R008,3,S004,MS Excel,True
+5,P002,R010,4,S016,Communication,True
+5,P002,R010,4,S029,Figma,True
+6,P002,R012,2,S016,Communication,True
+6,P002,R012,2,S014,Microsoft Azure,True
+6,P002,R012,2,S013,Docker,True
+7,P002,R005,3,S001,Python,True
+7,P002,R005,3,S028,Spark,True
+7,P002,R005,3,S010,Data Modeling,True
+7,P002,R005,3,S009,ETL,True
+8,P003,R002,3,S007,React.js,True
+8,P003,R002,3,S024,Git,True
+8,P003,R002,3,S029,Figma,True
+9,P003,R006,3,S012,Postman,True
+9,P003,R006,3,S011,Manual Testing,True
+9,P003,R006,3,S030,Atlassian Jira,True
+10,P003,R008,4,S016,Communication,True
+10,P003,R008,4,S030,Atlassian Jira,True
+10,P003,R008,4,S017,Agile,True
+11,P004,R010,4,S016,Communication,True
+11,P004,R010,4,S029,Figma,True
+12,P004,R006,3,S030,Atlassian Jira,True
+12,P004,R006,3,S011,Manual Testing,True
+12,P004,R006,3,S017,Agile,True
+13,P004,R011,2,S017,Agile,True
+13,P004,R011,2,S030,Atlassian Jira,True
+13,P004,R011,2,S016,Communication,True
+14,P004,R003,4,S008,NodeJS,True
+14,P004,R003,4,S007,React.js,True
+14,P004,R003,4,S024,Git,True
+14,P004,R003,4,S013,Docker,True
+14,P004,R003,4,S002,SQL,True
+15,P005,R011,3,S030,Atlassian Jira,True
+15,P005,R011,3,S017,Agile,True
+15,P005,R011,3,S016,Communication,True
+16,P005,R005,2,S002,SQL,True
+16,P005,R005,2,S020,PySpark,True
+16,P005,R005,2,S027,DBT,True
+16,P005,R005,2,S028,Spark,True
+16,P005,R005,2,S009,ETL,True
+17,P005,R009,2,S013,Docker,True
+17,P005,R009,2,S014,Microsoft Azure,True
+17,P005,R009,2,S025,Linux,True
+17,P005,R009,2,S024,Git,True
+18,P006,R002,4,S024,Git,True
+18,P006,R002,4,S007,React.js,True
+18,P006,R002,4,S008,NodeJS,True
+18,P006,R002,4,S029,Figma,True
+19,P006,R003,2,S013,Docker,True
+19,P006,R003,2,S024,Git,True
+19,P006,R003,2,S007,React.js,True
+19,P006,R003,2,S002,SQL,True
+20,P006,R009,3,S015,AWS,True
+20,P006,R009,3,S013,Docker,True
+20,P006,R009,3,S014,Microsoft Azure,True
+20,P006,R009,3,S025,Linux,True
+21,P007,R011,2,S030,Atlassian Jira,True
+21,P007,R011,2,S016,Communication,True
+21,P007,R011,2,S017,Agile,True
+22,P007,R002,3,S024,Git,True
+22,P007,R002,3,S029,Figma,True
+22,P007,R002,3,S007,React.js,True
+23,P007,R001,3,S025,Linux,True
+23,P007,R001,3,S005,Java,True
+23,P007,R001,3,S024,Git,True
+23,P007,R001,3,S002,SQL,True
+23,P007,R001,3,S006,C# .NET,True
+24,P008,R008,3,S016,Communication,True
+24,P008,R008,3,S004,MS Excel,True
+24,P008,R008,3,S030,Atlassian Jira,True
+24,P008,R008,3,S017,Agile,True
+25,P008,R001,4,S025,Linux,True
+25,P008,R001,4,S005,Java,True
+25,P008,R001,4,S013,Docker,True
+25,P008,R001,4,S002,SQL,True
+25,P008,R001,4,S024,Git,True
+26,P008,R010,3,S029,Figma,True
+26,P008,R010,3,S016,Communication,True
+27,P008,R003,2,S007,React.js,True
+27,P008,R003,2,S024,Git,True
+27,P008,R003,2,S013,Docker,True
+27,P008,R003,2,S002,SQL,True
+27,P008,R003,2,S008,NodeJS,True
+28,P008,R012,3,S013,Docker,True
+28,P008,R012,3,S014,Microsoft Azure,True
+28,P008,R012,3,S010,Data Modeling,True
+28,P008,R012,3,S015,AWS,True
+28,P008,R012,3,S016,Communication,True
+29,P009,R005,4,S020,PySpark,True
+29,P009,R005,4,S026,Airflow,True
+29,P009,R005,4,S002,SQL,True
+29,P009,R005,4,S028,Spark,True
+30,P009,R002,4,S007,React.js,True
+30,P009,R002,4,S024,Git,True
+30,P009,R002,4,S029,Figma,True
+31,P009,R010,4,S016,Communication,True
+31,P009,R010,4,S029,Figma,True
+32,P010,R006,3,S030,Atlassian Jira,True
+32,P010,R006,3,S012,Postman,True
+32,P010,R006,3,S017,Agile,True
+33,P010,R009,3,S013,Docker,True
+33,P010,R009,3,S014,Microsoft Azure,True
+33,P010,R009,3,S015,AWS,True
+34,P010,R008,3,S030,Atlassian Jira,True
+34,P010,R008,3,S017,Agile,True
+34,P010,R008,3,S004,MS Excel,True
+34,P010,R008,3,S016,Communication,True
+35,P010,R003,3,S007,React.js,True
+35,P010,R003,3,S013,Docker,True
+35,P010,R003,3,S002,SQL,True
+36,P011,R004,3,S018,Requirements Analysis,True
+36,P011,R004,3,S022,DAX,True
+36,P011,R004,3,S003,Power BI,True
+36,P011,R004,3,S004,MS Excel,True
+37,P011,R010,3,S016,Communication,True
+37,P011,R010,3,S029,Figma,True
+38,P011,R001,4,S025,Linux,True
+38,P011,R001,4,S002,SQL,True
+38,P011,R001,4,S006,C# .NET,True
+38,P011,R001,4,S013,Docker,True
+39,P011,R006,2,S030,Atlassian Jira,True
+39,P011,R006,2,S017,Agile,True
+39,P011,R006,2,S011,Manual Testing,True
+39,P011,R006,2,S012,Postman,True
+40,P011,R011,3,S016,Communication,True
+40,P011,R011,3,S017,Agile,True
+40,P011,R011,3,S030,Atlassian Jira,True
+41,P012,R005,4,S026,Airflow,True
+41,P012,R005,4,S002,SQL,True
+41,P012,R005,4,S001,Python,True
+41,P012,R005,4,S010,Data Modeling,True
+41,P012,R005,4,S020,PySpark,True
+42,P012,R006,4,S030,Atlassian Jira,True
+42,P012,R006,4,S012,Postman,True
+42,P012,R006,4,S011,Manual Testing,True
+42,P012,R006,4,S017,Agile,True
+43,P012,R004,3,S002,SQL,True
+43,P012,R004,3,S003,Power BI,True
+43,P012,R004,3,S018,Requirements Analysis,True
+43,P012,R004,3,S004,MS Excel,True
+44,P013,R011,2,S016,Communication,True
+44,P013,R011,2,S017,Agile,True
+44,P013,R011,2,S030,Atlassian Jira,True
+45,P013,R004,4,S004,MS Excel,True
+45,P013,R004,4,S003,Power BI,True
+45,P013,R004,4,S018,Requirements Analysis,True
+45,P013,R004,4,S002,SQL,True
+46,P013,R010,4,S029,Figma,True
+46,P013,R010,4,S016,Communication,True
+47,P013,R007,4,S016,Communication,True
+47,P013,R007,4,S017,Agile,True
+47,P013,R007,4,S018,Requirements Analysis,True
+48,P014,R002,4,S007,React.js,True
+48,P014,R002,4,S024,Git,True
+48,P014,R002,4,S029,Figma,True
+49,P014,R007,2,S018,Requirements Analysis,True
+49,P014,R007,2,S004,MS Excel,True
+49,P014,R007,2,S030,Atlassian Jira,True
+49,P014,R007,2,S016,Communication,True
+49,P014,R007,2,S017,Agile,True
+50,P014,R009,4,S015,AWS,True
+50,P014,R009,4,S024,Git,True
+50,P014,R009,4,S013,Docker,True
+50,P014,R009,4,S014,Microsoft Azure,True
+51,P014,R006,4,S012,Postman,True
+51,P014,R006,4,S017,Agile,True
+51,P014,R006,4,S030,Atlassian Jira,True
+51,P014,R006,4,S011,Manual Testing,True
+52,P015,R004,3,S002,SQL,True
+52,P015,R004,3,S003,Power BI,True
+52,P015,R004,3,S018,Requirements Analysis,True
+52,P015,R004,3,S022,DAX,True
+52,P015,R004,3,S004,MS Excel,True
+53,P015,R003,2,S002,SQL,True
+53,P015,R003,2,S024,Git,True
+53,P015,R003,2,S007,React.js,True
+53,P015,R003,2,S013,Docker,True
+53,P015,R003,2,S008,NodeJS,True
+54,P015,R012,4,S013,Docker,True
+54,P015,R012,4,S015,AWS,True
+54,P015,R012,4,S014,Microsoft Azure,True
+54,P015,R012,4,S016,Communication,True
+54,P015,R012,4,S010,Data Modeling,True
+55,P016,R004,4,S022,DAX,True
+55,P016,R004,4,S018,Requirements Analysis,True
+55,P016,R004,4,S004,MS Excel,True
+56,P016,R002,3,S024,Git,True
+56,P016,R002,3,S008,NodeJS,True
+56,P016,R002,3,S007,React.js,True
+57,P016,R010,3,S029,Figma,True
+57,P016,R010,3,S016,Communication,True
+58,P017,R005,4,S002,SQL,True
+58,P017,R005,4,S026,Airflow,True
+58,P017,R005,4,S020,PySpark,True
+59,P017,R011,4,S017,Agile,True
+59,P017,R011,4,S016,Communication,True
+59,P017,R011,4,S030,Atlassian Jira,True
+60,P017,R012,4,S016,Communication,True
+60,P017,R012,4,S010,Data Modeling,True
+60,P017,R012,4,S014,Microsoft Azure,True
+60,P017,R012,4,S013,Docker,True
+60,P017,R012,4,S015,AWS,True
+61,P018,R003,2,S013,Docker,True
+61,P018,R003,2,S002,SQL,True
+61,P018,R003,2,S007,React.js,True
+62,P018,R011,3,S016,Communication,True
+62,P018,R011,3,S017,Agile,True
+62,P018,R011,3,S030,Atlassian Jira,True
+63,P018,R010,3,S029,Figma,True
+63,P018,R010,3,S016,Communication,True
+64,P019,R008,3,S004,MS Excel,True
+64,P019,R008,3,S016,Communication,True
+64,P019,R008,3,S030,Atlassian Jira,True
+65,P019,R012,4,S015,AWS,True
+65,P019,R012,4,S014,Microsoft Azure,True
+65,P019,R012,4,S013,Docker,True
+65,P019,R012,4,S010,Data Modeling,True
+65,P019,R012,4,S016,Communication,True
+66,P019,R011,4,S017,Agile,True
+66,P019,R011,4,S016,Communication,True
+66,P019,R011,4,S030,Atlassian Jira,True
+67,P020,R009,4,S014,Microsoft Azure,True
+67,P020,R009,4,S025,Linux,True
+67,P020,R009,4,S015,AWS,True
+67,P020,R009,4,S024,Git,True
+67,P020,R009,4,S013,Docker,True
+68,P020,R008,2,S017,Agile,True
+68,P020,R008,2,S030,Atlassian Jira,True
+68,P020,R008,2,S004,MS Excel,True
+68,P020,R008,2,S016,Communication,True
+69,P020,R004,2,S018,Requirements Analysis,True
+69,P020,R004,2,S022,DAX,True
+69,P020,R004,2,S002,SQL,True
+69,P020,R004,2,S003,Power BI,True
+70,P020,R011,2,S030,Atlassian Jira,True
+70,P020,R011,2,S017,Agile,True
+70,P020,R011,2,S016,Communication,True
+71,P020,R012,3,S010,Data Modeling,True
+71,P020,R012,3,S016,Communication,True
+71,P020,R012,3,S015,AWS,True
+71,P020,R012,3,S014,Microsoft Azure,True
+72,P021,R002,2,S029,Figma,True
+72,P021,R002,2,S024,Git,True
+72,P021,R002,2,S007,React.js,True
+72,P021,R002,2,S008,NodeJS,True
+73,P021,R004,3,S004,MS Excel,True
+73,P021,R004,3,S002,SQL,True
+73,P021,R004,3,S022,DAX,True
+74,P021,R009,3,S014,Microsoft Azure,True
+74,P021,R009,3,S015,AWS,True
+74,P021,R009,3,S013,Docker,True
+74,P021,R009,3,S025,Linux,True
+74,P021,R009,3,S024,Git,True
+75,P021,R012,2,S014,Microsoft Azure,True
+75,P021,R012,2,S015,AWS,True
+75,P021,R012,2,S013,Docker,True
+76,P021,R010,2,S016,Communication,True
+76,P021,R010,2,S029,Figma,True
+77,P022,R003,2,S024,Git,True
+77,P022,R003,2,S002,SQL,True
+77,P022,R003,2,S013,Docker,True
+77,P022,R003,2,S007,React.js,True
+78,P022,R012,2,S015,AWS,True
+78,P022,R012,2,S013,Docker,True
+78,P022,R012,2,S010,Data Modeling,True
+78,P022,R012,2,S014,Microsoft Azure,True
+79,P022,R001,4,S013,Docker,True
+79,P022,R001,4,S024,Git,True
+79,P022,R001,4,S002,SQL,True
+80,P022,R005,2,S028,Spark,True
+80,P022,R005,2,S010,Data Modeling,True
+80,P022,R005,2,S002,SQL,True
+81,P022,R009,4,S014,Microsoft Azure,True
+81,P022,R009,4,S025,Linux,True
+81,P022,R009,4,S024,Git,True
+82,P023,R001,3,S013,Docker,True
+82,P023,R001,3,S006,C# .NET,True
+82,P023,R001,3,S025,Linux,True
+83,P023,R006,4,S012,Postman,True
+83,P023,R006,4,S011,Manual Testing,True
+83,P023,R006,4,S017,Agile,True
+83,P023,R006,4,S030,Atlassian Jira,True
+84,P023,R010,4,S029,Figma,True
+84,P023,R010,4,S016,Communication,True
+85,P024,R004,2,S022,DAX,True
+85,P024,R004,2,S003,Power BI,True
+85,P024,R004,2,S004,MS Excel,True
+85,P024,R004,2,S002,SQL,True
+86,P024,R002,2,S008,NodeJS,True
+86,P024,R002,2,S007,React.js,True
+86,P024,R002,2,S024,Git,True
+86,P024,R002,2,S029,Figma,True
+87,P024,R008,3,S016,Communication,True
+87,P024,R008,3,S017,Agile,True
+87,P024,R008,3,S004,MS Excel,True
+87,P024,R008,3,S030,Atlassian Jira,True
+88,P024,R012,2,S010,Data Modeling,True
+88,P024,R012,2,S015,AWS,True
+88,P024,R012,2,S014,Microsoft Azure,True
+88,P024,R012,2,S016,Communication,True
+88,P024,R012,2,S013,Docker,True
+89,P024,R001,2,S013,Docker,True
+89,P024,R001,2,S002,SQL,True
+89,P024,R001,2,S024,Git,True

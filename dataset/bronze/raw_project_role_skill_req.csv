@@ -1,0 +1,91 @@
+﻿project_code,role_code,required_skills_raw,min_required_level
+P001,R007,Requirements Analysis|Communication|Atlassian Jira|Scrum,4
+P001,R002,Figma;Node;React,4
+P001,R008,"Agile, Jira, MS Excel",2
+P001,R004,Requirements Analysis|DAX|SQL,3
+P002,R008,Agile;Jira;Excel,3
+P002,R010,Communication;Figma,4
+P002,R012,Communication;MS Azure;Docker,2
+P002,R005,Python|Apache Spark|Data Modeling|ETL,3
+P003,R002,React.js|GitHub|Figma,3
+P003,R006,Postman|Testing|Jira,3
+P003,R008,Communication;Jira;Scrum,4
+P004,R010,"Communication, Figma",4
+P004,R006,Jira;Testing;Agile,3
+P004,R011,"Scrum, Jira, Communication",2
+P004,R003,"Node.js, React, GitHub, Docker, T-SQL",4
+P005,R011,Jira|Scrum|Communication,3
+P005,R005,T-SQL|PySpark|DBT|Spark|ETL,2
+P005,R009,"Docker, MS Azure, Linux, Git",2
+P006,R002,"GitHub, ReactJS, Node, Figma",4
+P006,R003,Docker|GitHub|React.js|T-SQL,2
+P006,R009,"Amazon Web Services, Docker, MS Azure, Linux",3
+P007,R011,Atlassian Jira;Communication;Agile,2
+P007,R002,GitHub;Figma;ReactJS,3
+P007,R001,Linux;Java;GitHub;SQL Server;.NET,3
+P008,R008,Communication|Excel|Atlassian Jira|Scrum,3
+P008,R001,"Linux, Java, Docker, T-SQL, GitHub",4
+P008,R010,Figma;Communication,3
+P008,R003,React;GitHub;Docker;SQL;NodeJS,2
+P008,R012,Docker;MS Azure;Data Modeling;Amazon Web Services;Communication,3
+P009,R005,PySpark|Apache Airflow|T-SQL|Spark,4
+P009,R002,React|Git|Figma,4
+P009,R010,Communication;Figma,4
+P010,R006,"Atlassian Jira, API Testing, Scrum",3
+P010,R009,Docker|Azure|Amazon Web Services,3
+P010,R008,Jira|Agile|Excel|Communication,3
+P010,R003,React.js|Docker|SQL Server,3
+P011,R004,"Requirement Gathering, DAX, Power BI, Excel",3
+P011,R010,Communication|Figma,3
+P011,R001,"Linux, SQL, Dot Net, Docker",4
+P011,R006,"Jira, Scrum, Testing, Postman",2
+P011,R011,Communication|Agile|Atlassian Jira,3
+P012,R005,Airflow;SQL;Python;Data Modelling;PySpark,4
+P012,R006,Jira;API Testing;Manual Testing;Scrum,4
+P012,R004,SQL Server;PBI;Requirement Gathering;Excel,3
+P013,R011,Communication;Agile;Jira,2
+P013,R004,Excel;PowerBI;Requirements Analysis;T-SQL,4
+P013,R010,"Figma, Communication",4
+P013,R007,"Communication, Scrum, Requirements Analysis",4
+P014,R002,"ReactJS, Git, Figma",4
+P014,R007,Requirement Gathering|Excel|Jira|Communication|Scrum,2
+P014,R009,AWS|Git|Docker|MS Azure,4
+P014,R006,"Postman, Scrum, Atlassian Jira, Testing",4
+P015,R004,"SQL, PBI, Requirements Analysis, DAX, MS Excel",3
+P015,R003,"SQL Server, GitHub, ReactJS, Docker, Node.js",2
+P015,R012,Docker|Amazon Web Services|MS Azure|Communication|Data Modelling,4
+P016,R004,"DAX, Requirement Gathering, MS Excel",4
+P016,R002,Git;Node;React.js,3
+P016,R010,Figma|Communication,3
+P017,R005,T-SQL|Apache Airflow|PySpark,4
+P017,R011,"Scrum, Communication, Jira",4
+P017,R012,Communication;Data Modeling;MS Azure;Docker;Amazon Web Services,4
+P018,R003,Docker|SQL Server|React.js,2
+P018,R011,Communication|Agile|Atlassian Jira,3
+P018,R010,Figma|Communication,3
+P019,R008,Excel|Communication|Atlassian Jira,3
+P019,R012,AWS;Azure;Docker;Data Modelling;Communication,4
+P019,R011,Scrum;Communication;Jira,4
+P020,R009,Azure;Linux;Amazon Web Services;GitHub;Docker,4
+P020,R008,Agile|Atlassian Jira|MS Excel|Communication,2
+P020,R004,Requirement Gathering|DAX|SQL Server|Power BI,2
+P020,R011,Atlassian Jira;Agile;Communication,2
+P020,R012,Data Modeling|Communication|AWS|MS Azure,3
+P021,R002,Figma|Git|React.js|NodeJS,2
+P021,R004,MS Excel;T-SQL;DAX,3
+P021,R009,MS Azure|AWS|Docker|Linux|GitHub,3
+P021,R012,"MS Azure, Amazon Web Services, Docker",2
+P021,R010,"Communication, Figma",2
+P022,R003,"Git, SQL, Docker, React.js",2
+P022,R012,Amazon Web Services|Docker|Data Modelling|Azure,2
+P022,R001,Docker|GitHub|SQL,4
+P022,R005,Apache Spark|Data Modelling|SQL,2
+P022,R009,MS Azure|Linux|GitHub,4
+P023,R001,"Docker, Dot Net, Linux",3
+P023,R006,"Postman, Manual Testing, Scrum, Jira",4
+P023,R010,Figma;Communication,4
+P024,R004,"DAX, Power BI, Excel, T-SQL",2
+P024,R002,NodeJS;React.js;Git;Figma,2
+P024,R008,Communication;Scrum;MS Excel;Jira,3
+P024,R012,Data Modelling;AWS;MS Azure;Communication;Docker,2
+P024,R001,"Docker, T-SQL, Git",2

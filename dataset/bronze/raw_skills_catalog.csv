@@ -1,0 +1,31 @@
+﻿skill_code,skill_name_raw,skill_category_raw,is_project_required_raw,skill_alias_group
+S001,Python,Programming,True,python
+S002,SQL,Data,True,sql
+S003,Power BI,BI,Yes,power_bi
+S004,MS Excel,BI,Yes,excel
+S005,Java,Programming,True,java
+S006,C# .NET,Programming,True,dotnet
+S007,React.js,Programming,True,react
+S008,NodeJS,Programming,True,nodejs
+S009,ETL,Data,Yes,etl
+S010,Data Modeling,Data,Y,data_modeling
+S011,Manual Testing,Testing,Y,testing
+S012,Postman,Testing,True,api_testing
+S013,Docker,Cloud,Y,docker
+S014,MS Azure,Cloud,True,azure
+S015,AWS,Cloud,True,aws
+S016,Communication,Soft Skill,0,communication
+S017,Agile,Management,0,agile
+S018,Requirements Analysis,Management,True,requirement_gathering
+S019,Pandas,Data,Yes,pandas
+S020,PySpark,Data,True,pyspark
+S021,Machine Learning,Data,Yes,ml
+S022,DAX,BI,True,dax
+S023,Tableau,BI,True,tableau
+S024,Git,Engineering,Yes,git
+S025,Linux,Engineering,True,linux
+S026,Airflow,Data,True,airflow
+S027,DBT,Data,Y,dbt
+S028,Spark,Data,True,spark
+S029,Figma,Design,Yes,figma
+S030,Atlassian Jira,Management,0,jira
